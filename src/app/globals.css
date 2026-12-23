@@ -1,0 +1,393 @@
+@import "tailwindcss";
+
+@theme static {
+  --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
+
+  /* Aluminium and graphite */
+  --color-page: #dbe0e3;
+  --color-light: #f4f6f7;
+  --color-ink: #1b2125;
+  --color-soft: #48535a;
+  --color-line: #b9c1c6;
+
+  /* Fibre-optic cable jackets. Keep in step with src/components/stack/palette.ts. */
+  --color-fibre-ai: #a8d72f;
+  --color-fibre-advisory: #db84b4;
+  --color-fibre-data: #2bbfb7;
+  --color-fibre-storage: #f68a32;
+  --color-fibre-systems: #ffce1f;
+}
+
+/* How far a caption has opened: 0 is closed, 1 is open. Open unless scrolling says otherwise. */
+@property --open {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+
+@layer base {
+  html {
+    background: var(--color-page);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    /* 17px on most screens, rising to 24px on very large ones. */
+    font-size: clamp(106.25%, 0.35rem + 0.65vw, 150%);
+    line-height: 1.55;
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+  }
+
+  body {
+    overflow-x: clip;
+  }
+
+  a {
+    text-underline-offset: 0.2em;
+    -webkit-tap-highlight-color: rgb(27 33 37 / 0.12);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-ink);
+    outline-offset: 4px;
+    border-radius: 2px;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 30;
+    padding: 0.6rem 1rem;
+    background: var(--color-ink);
+    color: var(--color-light);
+    transform: translateY(-200%);
+  }
+  .skip-link:focus-visible {
+    transform: none;
+  }
+
+  /* Header */
+  .site-header {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: 20;
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    /* Tighter on short screens, to stay clear of the rack. */
+    padding: clamp(0.7rem, 5svh - 1.2rem, 1.4rem) var(--gutter);
+  }
+  .site-name {
+    font-weight: 700;
+    font-stretch: 112%;
+    text-decoration: none;
+  }
+  .site-header nav {
+    display: flex;
+    gap: 1.6rem;
+  }
+  .site-header nav a {
+    text-decoration-color: transparent;
+    text-decoration-line: underline;
+    text-decoration-thickness: 2px;
+    transition: text-decoration-color 160ms;
+  }
+  .site-header nav a:hover {
+    text-decoration-color: currentColor;
+  }
+
+  /* Rack and captions */
+  :root {
+    /* Grows on very wide screens, so that the text and the rack stay together. */
+    --gutter: max(clamp(1.25rem, 6vw, 6.5rem), (100vw - 108rem) / 2);
+    /* Whatever the opening text and buttons leave free. Browsers inside apps are often short. */
+    --stage-height: clamp(17rem, 100svh - 24rem, 52svh);
+  }
+  .tour {
+    position: relative;
+  }
+  .stage {
+    position: sticky;
+    top: 0;
+    z-index: 2;
+    height: var(--stage-height);
+    background: var(--color-page);
+  }
+  .stage-still,
+  .stage-scene {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+  }
+  .stage-scene {
+    opacity: 0;
+    transition: opacity 500ms;
+  }
+  .stage[data-scene="ready"] .stage-scene {
+    opacity: 1;
+  }
+  .stage[data-scene="ready"] .stage-still {
+    visibility: hidden;
+    transition: visibility 0s 500ms;
+  }
+
+  /* Softens the lower edge, where the rack is cut off and the captions pass underneath. */
+  .stage::after {
+    content: "";
+    position: absolute;
+    inset: auto 0 -1.5rem;
+    height: 3.75rem;
+    background: linear-gradient(transparent, var(--color-page) 55% 68%, transparent);
+    pointer-events: none;
+  }
+
+  /* The pictures are square and as tall as the stage, so they line up with the 3D scene. */
+  .stage-still {
+    overflow: clip;
+  }
+  .stage-still img {
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: auto;
+    max-width: none;
+    height: 100%;
+    transform: translateX(-50%);
+    transition: opacity 400ms;
+  }
+  .still-opened {
+    display: none;
+  }
+  .stage[data-scene="still"] .still-opened {
+    display: contents;
+  }
+  .stage[data-opened="false"] .still-opened img,
+  .stage[data-opened="true"] .still-closed img {
+    opacity: 0;
+  }
+
+  .captions {
+    position: relative;
+    z-index: 1;
+    padding-inline: var(--gutter);
+  }
+  .caption {
+    padding-block: 12svh 26svh;
+    scroll-margin-top: calc(var(--stage-height) - 6svh);
+  }
+  .caption-opening {
+    padding-block: 1.25rem 30svh;
+    scroll-margin-top: 100svh;
+  }
+
+  .headline {
+    font-size: clamp(2.05rem, 9.2vw, 3.4rem);
+    font-weight: 680;
+    font-stretch: 118%;
+    line-height: 1.02;
+    letter-spacing: -0.028em;
+  }
+  .headline span {
+    display: block;
+    white-space: nowrap;
+  }
+  .introduction {
+    margin-top: 1.1rem;
+    max-width: 34rem;
+    color: var(--color-soft);
+    text-wrap: pretty;
+  }
+
+  .actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 1.5rem;
+  }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    min-height: 3rem;
+    padding: 0.7rem 1.35rem;
+    border: 2px solid var(--color-ink);
+    border-radius: 4px;
+    background: var(--color-ink);
+    color: var(--color-light);
+    font-weight: 620;
+    text-decoration: none;
+    touch-action: manipulation;
+    transition:
+      background-color 160ms,
+      color 160ms;
+  }
+  .button:hover {
+    background: #000;
+  }
+  .button-quiet {
+    background: transparent;
+    color: var(--color-ink);
+  }
+  .button-quiet:hover {
+    background: var(--color-ink);
+    color: var(--color-light);
+  }
+
+  /* One stage of the career */
+  .layer-heading {
+    position: relative;
+  }
+  .layer-title span {
+    display: block;
+    white-space: nowrap;
+  }
+  .layer-title {
+    font-size: clamp(1.8rem, 7.6vw, 3.1rem);
+    font-weight: 700;
+    font-stretch: calc(72% + 50% * var(--open));
+    line-height: 1.05;
+    letter-spacing: -0.022em;
+  }
+  .plug {
+    position: absolute;
+    top: 0.48rem;
+    right: calc(100% + 0.3rem);
+    width: var(--gutter);
+    height: 0.42rem;
+    background: var(--fibre);
+    transform: translateX(calc((1 - var(--open)) * -115%));
+  }
+  .plug::after {
+    content: "";
+    position: absolute;
+    top: 50%;
+    right: 0;
+    width: 0.5rem;
+    height: 0.95rem;
+    border-radius: 2px;
+    background: var(--color-ink);
+    transform: translateY(-50%);
+  }
+  .layer-period {
+    margin-top: 0.35rem;
+    font-size: 1.15rem;
+    font-weight: 600;
+    font-variant-numeric: tabular-nums;
+  }
+  .layer-summary {
+    margin-top: 1rem;
+    max-width: 36rem;
+    font-size: 1.12rem;
+    text-wrap: pretty;
+  }
+  .layer-highlights {
+    margin-top: 1.1rem;
+    max-width: 36rem;
+    display: grid;
+    gap: 0.7rem;
+    color: var(--color-soft);
+  }
+  .layer-highlights li {
+    padding-left: 1.1rem;
+    border-left: 3px solid var(--fibre);
+    text-wrap: pretty;
+  }
+  .layer-roles {
+    margin-top: 1.3rem;
+    display: grid;
+    gap: 0.55rem;
+    font-size: 0.94rem;
+  }
+  .layer-roles dt {
+    font-weight: 640;
+  }
+  .layer-roles dd {
+    color: var(--color-soft);
+  }
+
+  /* Contact and footer */
+  .contact {
+    padding: 14svh var(--gutter);
+  }
+  .contact p:not(.actions) {
+    margin-top: 0.9rem;
+    max-width: 34rem;
+    font-size: 1.12rem;
+  }
+  .section-title {
+    font-size: clamp(1.9rem, 5vw, 3.4rem);
+    font-weight: 700;
+    font-stretch: 118%;
+    line-height: 1.05;
+    letter-spacing: -0.024em;
+  }
+  .site-footer {
+    padding: 1.5rem var(--gutter) 2.25rem;
+    border-top: 1px solid var(--color-line);
+    color: var(--color-soft);
+    font-size: 0.94rem;
+  }
+
+  /* Side by side: captions left, rack right. Keep in step with src/components/stack/media.ts. */
+  @media (min-width: 64rem) or ((orientation: landscape) and (max-height: 31rem) and (min-width: 40rem)) {
+    :root {
+      --stage-height: 100svh;
+    }
+    .stage {
+      width: 58%;
+      margin-left: 42%;
+      background: none;
+    }
+    .stage::after {
+      content: none;
+    }
+    .captions {
+      margin-top: -100svh;
+      z-index: 3;
+      width: 46%;
+      padding-right: 0;
+    }
+    .caption {
+      min-height: 100svh;
+      padding-block: 26svh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      scroll-margin-top: 0;
+    }
+    .caption-opening {
+      padding-block: 6rem 3rem;
+    }
+    .headline {
+      font-size: clamp(1.9rem, 4.6vw, 5.2rem);
+    }
+    .introduction {
+      margin-top: 1.7rem;
+      font-size: 1.16rem;
+    }
+    .actions {
+      margin-top: 2rem;
+    }
+    .layer-title {
+      font-size: clamp(1.7rem, 3.35vw, 3.6rem);
+    }
+    .plug {
+      top: calc(clamp(1.7rem, 3.35vw, 3.6rem) * 0.42);
+      right: calc(100% + 0.5rem);
+      height: 0.5rem;
+    }
+    .plug::after {
+      width: 0.85rem;
+      height: 1.1rem;
+    }
+  }
+
+  /* Phones held sideways: the menu moves beside the name, clear of the rack. */
+  @media (orientation: landscape) and (max-height: 31rem) and (max-width: 63.99rem) {
+    .site-header {
+      justify-content: flex-start;
+      gap: 1.6rem;
+    }
+  }
+}
