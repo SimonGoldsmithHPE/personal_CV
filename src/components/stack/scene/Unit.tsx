@@ -31,12 +31,10 @@ export function Unit({ pose, placement }: PoseProps & { placement: UnitPlacement
     if (!group.current || !body.current) return;
     const { spread, focus, tint, interior } = pose.current;
     const { out } = focus[id];
-    const furthestOut = Math.max(...Object.values(focus).map((layer) => layer.out));
 
     group.current.visible = interior < 0.995;
     group.current.position.set(0, MathUtils.lerp(closedY, openY, spread), out * 0.55);
-    // Every unit is painted until one slides out. Then the others return to bare metal.
-    body.current.color.lerpColors(bare, painted, MathUtils.clamp(tint * (1 - furthestOut) + out, 0, 1));
+    body.current.color.lerpColors(bare, painted, Math.min(1, tint + out));
   });
 
   const { label } = equipment;

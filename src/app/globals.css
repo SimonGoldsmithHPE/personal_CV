@@ -133,6 +133,19 @@
     transition: visibility 0s 500ms;
   }
 
+  /* The rack can be turned by hand. Up and down still scrolls the page, and pinching still zooms. */
+  .stage[data-scene="ready"] {
+    cursor: grab;
+    touch-action: pan-y pinch-zoom;
+    user-select: none;
+  }
+  .stage[data-scene="ready"]:active {
+    cursor: grabbing;
+  }
+  .turn {
+    display: none;
+  }
+
   /* Softens the lower edge, where the rack is cut off and the captions pass underneath. */
   .stage::after {
     content: "";
@@ -342,6 +355,44 @@
     .stage::after {
       content: none;
     }
+    .stage[data-scene="ready"] .turn {
+      position: absolute;
+      bottom: clamp(0.4rem, 1.9svh, 1.6rem);
+      /* The rack stands slightly right of the middle. */
+      left: calc(50% + 1.8svh);
+      transform: translateX(-50%);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      white-space: nowrap;
+      cursor: default;
+    }
+    .turn button {
+      display: grid;
+      place-items: center;
+      width: 2.6rem;
+      height: 2.6rem;
+      border-radius: 4px;
+      cursor: pointer;
+      transition:
+        background-color 160ms,
+        color 160ms;
+    }
+    .turn button:hover {
+      background: var(--color-ink);
+      color: var(--color-light);
+    }
+    .turn svg {
+      width: 1.75rem;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
+    .turn .flip {
+      transform: scaleX(-1);
+    }
     .captions {
       margin-top: -100svh;
       z-index: 3;
@@ -383,7 +434,14 @@
     }
   }
 
-  /* Phones held sideways: the menu moves beside the name, clear of the rack. */
+  /* Phones held sideways: no room for the turning control, but swiping still turns the rack. */
+  @media (max-height: 31rem) {
+    .stage[data-scene="ready"] .turn {
+      display: none;
+    }
+  }
+
+  /* On those phones the menu also moves beside the name, clear of the rack. */
   @media (orientation: landscape) and (max-height: 31rem) and (max-width: 63.99rem) {
     .site-header {
       justify-content: flex-start;

@@ -25,13 +25,13 @@ export type Pose = {
   interior: number;
   /** 0 is stacked, 1 is separated. */
   spread: number;
-  /** 0 is bare aluminium, 1 is in full fibre colour. */
+  /** Paint on every layer at once: 0 is bare aluminium, 1 is in full fibre colour. */
   tint: number;
   /** Position of the light travelling along the cables. */
   pulse: number;
   /**
-   * How far forward each layer has slid: 0 is in line, 1 is fully out. Each layer has its own
-   * object because GSAP reserves some names, including "data", and won't animate them directly.
+   * How far forward each layer has slid: 0 is in line, 1 is fully out and painted. Each layer
+   * has its own object because GSAP reserves some names, including "data", and won't animate them directly.
    */
   focus: Record<LayerId, { out: number }>;
 };
@@ -43,7 +43,7 @@ export type Framing = "wide" | "narrow";
 
 export const OPENING: Record<Framing, Omit<Pose, "focus">> = {
   wide: {
-    yaw: -0.36, pitch: 0.05, scale: 0.97, centre: 0, shift: 0.1, lift: -0.02,
+    yaw: -0.36, pitch: 0.05, scale: 0.9, centre: 0, shift: 0.1, lift: 0.08,
     door: 0, shell: 0, interior: 1, spread: 0, tint: 0, pulse: 0,
   },
   narrow: {

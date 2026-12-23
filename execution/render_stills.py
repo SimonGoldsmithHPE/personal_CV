@@ -26,10 +26,10 @@ OUT = Path(__file__).resolve().parent.parent / ".tmp" / "stills"
 
 STAGE = 900  # side of the square stage, in CSS pixels
 FRAMINGS = {
-    # The window has to be wide or narrow enough to choose the layout. `line` is where the first
-    # caption is being read, as in READING.enter in src/components/stack/timeline.ts.
-    "wide": {"window": (1300, STAGE), "scale": 1200 / STAGE, "line": 0.66},
-    "narrow": {"window": (1000, STAGE), "scale": 900 / STAGE, "line": 0.86},
+    # The window has to be wide or narrow enough to choose the layout. `line` is where the title of
+    # the first caption ends the opening, as in CUES.arrive in src/components/stack/story.ts.
+    "wide": {"window": (1300, STAGE), "scale": 1200 / STAGE, "line": 0.36},
+    "narrow": {"window": (1000, STAGE), "scale": 900 / STAGE, "line": 0.64},
 }
 
 # Leaves nothing to see but the 3D scene, in a square, on a transparent background. Everything
@@ -39,15 +39,15 @@ ISOLATE = f"""
     html, body, .stage {{ background: none !important; }}
     .stage {{ width: {STAGE}px !important; margin-left: 0 !important; }}
     .stage::after, nextjs-portal {{ display: none !important; }}
-    .stage-still, .captions, header, footer, .contact {{ visibility: hidden !important; }}
+    .stage-still, .turn, .captions, header, footer, .contact {{ visibility: hidden !important; }}
 """
 
-# The moment when the stack has finished separating and no layer has slid out yet. The 0.86
-# matches the end of the opening sequence in timeline.ts.
+# The moment when the stack has finished separating and no layer has slid out yet. The share is
+# DRAWN_BACK divided by OPENING in story.ts.
 OPENED_AT = """
     (line) => {
       const caption = document.querySelector('[data-layer]').getBoundingClientRect().top + scrollY;
-      window.scrollTo(0, 0.86 * (caption - line * innerHeight));
+      window.scrollTo(0, 0.625 * (caption - line * innerHeight));
     }
 """
 
@@ -74,7 +74,7 @@ def render(url: str, framing: str) -> tuple[Path, Path]:
         page.wait_for_timeout(4_000)  # the light finishes running down the cables
         closed = photograph(page, f"rack-closed-{framing}")
         page.evaluate(OPENED_AT, settings["line"])
-        page.wait_for_timeout(1_500)  # scrolling is smoothed, so let it settle
+        page.wait_for_timeout(5_000)  # the rack moves at its own pace, so let it arrive
         opened = photograph(page, f"rack-opened-{framing}")
         browser.close()
     if closed.read_bytes() == opened.read_bytes():

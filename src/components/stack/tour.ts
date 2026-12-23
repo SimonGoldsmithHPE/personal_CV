@@ -2,9 +2,10 @@ import gsap from "gsap";
 import { ScrollToPlugin } from "gsap/ScrollToPlugin";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { layers } from "@/content/site";
+import { measureCaptions, openCaptions } from "./captions";
 import { MOTION_ALLOWED, WIDE } from "./media";
 import { resetPose, type Framing, type Pose } from "./pose";
-import { buildTimeline } from "./timeline";
+import { followStory } from "./story";
 
 gsap.registerPlugin(ScrollToPlugin, ScrollTrigger);
 
@@ -38,18 +39,20 @@ export function startTour(options: TourOptions): () => void {
 }
 
 function followScroll(framing: Framing, { root, pose, redraw }: TourOptions): () => void {
-  let timeline: gsap.core.Timeline;
+  let clear = () => {};
   let measured = "";
   const size = () => `${root.offsetWidth} ${root.offsetHeight}`;
-  const clear = () => {
-    timeline?.scrollTrigger?.kill();
-    timeline?.kill();
-  };
   const build = () => {
     clear();
     measured = size();
-    timeline = buildTimeline({ root, pose, framing, redraw });
-    redraw();
+    const scene = { root, captions: measureCaptions(root), framing, pose, redraw };
+    const stopStory = followStory(scene);
+    const captions = openCaptions(scene);
+    clear = () => {
+      stopStory();
+      captions.scrollTrigger?.kill();
+      captions.kill();
+    };
   };
   build();
 
@@ -65,7 +68,8 @@ function followScroll(framing: Framing, { root, pose, redraw }: TourOptions): ()
     rebuild.kill();
     clear();
     resetPose(pose, framing);
-    root.querySelectorAll<HTMLElement>("[data-layer]").forEach((caption) => caption.style.removeProperty("--open"));
+    gsap.set(root.querySelectorAll("[data-layer]"), { clearProps: "--open" });
+    gsap.set(root.querySelectorAll("[data-turn]"), { clearProps: "opacity,visibility" });
   };
 }
 
@@ -86,7 +90,7 @@ function openSlowly(): () => void {
     journey = gsap.to(window, {
       // autoKill hands control back as soon as the visitor scrolls for themselves.
       scrollTo: { y: section.getBoundingClientRect().top + window.scrollY - margin, autoKill: true },
-      duration: 2.6,
+      duration: 3.6,
       ease: "sine.inOut",
       // Do what the link would have done: update the address, and move keyboard focus here.
       onComplete: () => void (window.location.hash = first.id),

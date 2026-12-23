@@ -1,4 +1,4 @@
-import { BoxGeometry, CylinderGeometry, type BufferGeometry } from "three";
+import { BoxGeometry, CylinderGeometry, TorusGeometry, type BufferGeometry } from "three";
 import { RoundedBoxGeometry } from "three/addons/geometries/RoundedBoxGeometry.js";
 import { mergeGeometries } from "three/addons/utils/BufferGeometryUtils.js";
 import type { LayerId } from "@/content/site";
@@ -21,6 +21,7 @@ export type EquipmentGeometry = {
 };
 
 const FRONT = UNIT.depth / 2;
+const REAR = -FRONT;
 
 /** Collects simple shapes, then joins them into a single geometry. */
 class Parts {
@@ -28,6 +29,14 @@ class Parts {
 
   box(size: [number, number, number], at: [number, number, number]) {
     const shape = new BoxGeometry(...size).toNonIndexed();
+    shape.translate(...at);
+    this.shapes.push(shape);
+    return this;
+  }
+
+  /** A thin ring facing forwards, used for fan guards. */
+  ring(radius: number, at: [number, number, number]) {
+    const shape = new TorusGeometry(radius, 0.008, 4, 24).toNonIndexed();
     shape.translate(...at);
     this.shapes.push(shape);
     return this;
@@ -52,7 +61,8 @@ class Parts {
 
 const range = (count: number) => Array.from({ length: count }, (_, index) => index);
 
-type Detail = (parts: { metal: Parts; dark: Parts; accent: Parts }, height: number) => void;
+type Materials = { metal: Parts; dark: Parts; accent: Parts };
+type Detail = (parts: Materials, height: number) => void;
 
 /** GPU server: eight accelerator modules at the front, heat sinks on top. */
 const gpuServer: Detail = ({ metal, dark, accent }, height) => {
@@ -134,6 +144,34 @@ const server: Detail = ({ metal, dark, accent }, height) => {
   accent.box([0.04, height - 0.2, 0.06], [-0.985, 0, FRONT + 0.034]);
 };
 
+/** The back of every unit: guarded fans, and two power supplies with handles in the fibre colour. */
+const rear: Detail = ({ metal, dark, accent }, height) => {
+  metal.box([1.96, height - 0.06, 0.03], [0, 0, REAR - 0.006]);
+
+  const rows = height > 0.8 ? 2 : 1;
+  const size = (height - 0.12) / rows;
+  const across = Math.floor(1.22 / size);
+  const pitch = 1.22 / across;
+  for (const row of range(rows)) {
+    for (const column of range(across)) {
+      const x = 0.94 - pitch * (column + 0.5);
+      const y = height / 2 - 0.06 - size * (row + 0.5);
+      dark.disc(size * 0.44, 0.02, [x, y, REAR - 0.018]);
+      metal.ring(size * 0.4, [x, y, REAR - 0.034]).ring(size * 0.26, [x, y, REAR - 0.034]);
+      metal.disc(size * 0.12, 0.03, [x, y, REAR - 0.03]);
+    }
+  }
+
+  for (const k of [0, 1]) {
+    const x = -0.47 - k * 0.32;
+    dark.box([0.285, height - 0.12, 0.02], [x, 0, REAR - 0.018]);
+    for (const slot of range(Math.floor((height - 0.24) / 0.05))) {
+      metal.box([0.15, 0.014, 0.012], [x - 0.04, height / 2 - 0.12 - slot * 0.05, REAR - 0.032]);
+    }
+    accent.box([0.034, height - 0.2, 0.07], [x + 0.1, 0, REAR - 0.05]);
+  }
+};
+
 const DETAILS: Record<LayerId, Detail> = {
   ai: gpuServer,
   advisory: networkSwitch,
@@ -148,6 +186,7 @@ export function createEquipment(id: LayerId, height: number): EquipmentGeometry 
   const accent = new Parts();
 
   DETAILS[id]({ metal, dark, accent }, height);
+  rear({ metal, dark, accent }, height);
 
   // Mounting ears on both sides, with a screw in each.
   for (const side of [-1, 1]) {

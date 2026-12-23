@@ -44,11 +44,15 @@ export const meta = {
 
 export const opening = {
   /** Each entry is one line of the headline. */
-  headline: ["I know the stack", "enterprise AI", "stands on."],
+  headline: ["I worked my way", "up the stack to", "enterprise AI."],
   introduction:
     "I’m Simon Goldsmith, a Principal Solutions Architect in HPE’s Private Cloud AI team. After more than 25 years in enterprise IT, I advise leaders on AI strategy, the business case and the infrastructure it needs.",
   primaryAction: "Get in touch",
   secondaryAction: "Open the stack",
+  /** The control under the rack. */
+  turnHint: "Drag to turn",
+  turnLeft: "Turn the rack left",
+  turnRight: "Turn the rack right",
   imageDescription:
     "An equipment rack with a perforated steel door. The holes in the door vary in size to form a portrait of Simon Goldsmith, with coloured fibre-optic cables glowing behind it.",
   openedImageDescription:
@@ -235,7 +239,7 @@ export const skills = {
     },
     {
       name: "Sectors",
-      items: "Financial services, public sector, telecoms, energy",
+      items: "Financial services, public sector, security and defence, telecoms, energy",
     },
   ],
 } as const;

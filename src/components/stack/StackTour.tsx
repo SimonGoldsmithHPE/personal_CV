@@ -2,12 +2,16 @@
 
 import dynamic from "next/dynamic";
 import { catchError } from "next/error";
-import { useCallback, useEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useRef, useState, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { opening } from "@/content/site";
 import { MOTION_ALLOWED, WIDE } from "./media";
 import { createPose, type Pose } from "./pose";
-import type { PointerPosition } from "./scene/RackScene";
+import { Turntable } from "./turntable";
 
 const RackScene = dynamic(() => import("./scene/RackScene"), { ssr: false });
+
+/** How far one press of an arrow turns the rack: an eighth of the way round. */
+const ARROW_TURN = Math.PI / 4;
 
 /** How many times to rebuild the 3D scene if the browser keeps taking the graphics chip away. */
 const MAX_ATTEMPTS = 3;
@@ -34,6 +38,18 @@ function SceneFailed({ onFail }: { onFail: () => void }) {
 }
 const SceneBoundary = catchError(({ onFail }: { onFail: () => void }) => <SceneFailed onFail={onFail} />);
 
+/** Where the pointer is. A finger moving up or down is scrolling the page, so that is left out. */
+const reach = ({ clientX, clientY, pointerType }: ReactPointerEvent): [number, number] =>
+  [clientX, pointerType === "touch" ? 0 : clientY];
+
+function Arrow({ flip = false }: { flip?: boolean }) {
+  return (
+    <svg viewBox="0 0 24 24" aria-hidden="true" className={flip ? "flip" : undefined}>
+      <path d="M20 9c0 3.3-6 5.5-15.5 5M9 9.5 4 14l5 4.5" />
+    </svg>
+  );
+}
+
 /**
  * Holds the rack in place while the captions scroll past it.
  *
@@ -43,7 +59,7 @@ const SceneBoundary = catchError(({ onFail }: { onFail: () => void }) => <SceneF
 export function StackTour({ still, children }: { still: ReactNode; children: ReactNode }) {
   const root = useRef<HTMLDivElement>(null);
   const pose = useRef<Pose>(createPose("wide"));
-  const pointer = useRef<PointerPosition>({ x: 0, y: 0 });
+  const turntable = useRef(new Turntable());
   const redraw = useRef<() => void>(() => {});
   const [scene, setScene] = useState<SceneState>("waiting");
   const [attempt, setAttempt] = useState(1);
@@ -94,19 +110,42 @@ export function StackTour({ still, children }: { still: ReactNode; children: Rea
     return stop;
   }, []);
 
-  // The rack leans slightly towards the mouse. Touch screens are left alone.
+  // The rack leans towards the mouse, and comes back to the front when the page is scrolled.
   useEffect(() => {
-    if (scene !== "ready" || !window.matchMedia("(hover: hover) and (pointer: fine)").matches) return;
-    const follow = (event: PointerEvent) => {
-      pointer.current = {
-        x: (event.clientX / window.innerWidth) * 2 - 1,
-        y: (event.clientY / window.innerHeight) * 2 - 1,
-      };
+    if (scene !== "ready") return;
+    const lean = (event: PointerEvent) => {
+      if (event.pointerType !== "mouse") return;
+      turntable.current.leanTo((event.clientX / window.innerWidth) * 2 - 1, (event.clientY / window.innerHeight) * 2 - 1);
       redraw.current();
     };
-    window.addEventListener("pointermove", follow, { passive: true });
-    return () => window.removeEventListener("pointermove", follow);
+    const comeHome = () => turntable.current.goHome();
+    window.addEventListener("pointermove", lean, { passive: true });
+    window.addEventListener("scroll", comeHome, { passive: true });
+    return () => {
+      window.removeEventListener("pointermove", lean);
+      window.removeEventListener("scroll", comeHome);
+    };
   }, [scene]);
+
+  const grab = (event: ReactPointerEvent<HTMLElement>) => {
+    const onButton = event.target instanceof Element && event.target.closest("button");
+    if (scene !== "ready" || event.button !== 0 || onButton) return;
+    // Keep following the pointer if it strays off the rack while the button is held down.
+    event.currentTarget.setPointerCapture(event.pointerId);
+    turntable.current.grab(...reach(event));
+  };
+  const drag = (event: ReactPointerEvent<HTMLElement>) => {
+    turntable.current.drag(...reach(event));
+    redraw.current();
+  };
+  const letGo = () => {
+    turntable.current.release();
+    redraw.current();
+  };
+  const turnBy = (angle: number) => {
+    turntable.current.turnBy(angle);
+    redraw.current();
+  };
 
   // Without the 3D scene, swap the closed rack for the separated one after the opening.
   useEffect(() => {
@@ -120,7 +159,15 @@ export function StackTour({ still, children }: { still: ReactNode; children: Rea
 
   return (
     <div ref={root} className="tour">
-      <div className="stage" data-scene={scene} data-opened={opened}>
+      <div
+        className="stage"
+        data-scene={scene}
+        data-opened={opened}
+        onPointerDown={grab}
+        onPointerMove={drag}
+        onPointerUp={letGo}
+        onPointerCancel={letGo}
+      >
         <div className="stage-still">{still}</div>
         {scene === "loading" || scene === "ready" ? (
           <div className="stage-scene" aria-hidden="true">
@@ -128,7 +175,7 @@ export function StackTour({ still, children }: { still: ReactNode; children: Rea
               <RackScene
                 key={attempt}
                 pose={pose}
-                pointer={pointer}
+                turntable={turntable}
                 connect={connect}
                 onReady={showScene}
                 onLost={startAgain}
@@ -136,6 +183,15 @@ export function StackTour({ still, children }: { still: ReactNode; children: Rea
             </SceneBoundary>
           </div>
         ) : null}
+        <div className="turn" data-turn>
+          <button type="button" aria-label={opening.turnLeft} onClick={() => turnBy(-ARROW_TURN)}>
+            <Arrow />
+          </button>
+          <span aria-hidden="true">{opening.turnHint}</span>
+          <button type="button" aria-label={opening.turnRight} onClick={() => turnBy(ARROW_TURN)}>
+            <Arrow flip />
+          </button>
+        </div>
       </div>
       <div className="captions">{children}</div>
     </div>

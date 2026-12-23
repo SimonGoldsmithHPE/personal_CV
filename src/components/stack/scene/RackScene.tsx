@@ -4,15 +4,14 @@ import { Canvas, useFrame, useThree } from "@react-three/fiber";
 import { Suspense, useCallback, useEffect, useMemo, useRef, useState, type ReactNode, type RefObject } from "react";
 import { CanvasTexture, NeutralToneMapping, type Group, type MeshBasicMaterial } from "three";
 import type { PoseProps } from "../pose";
+import type { Turntable } from "../turntable";
 import { Cables } from "./Cables";
 import { Case } from "./Case";
 import { RACK, UNITS } from "./dimensions";
 import { Unit } from "./Unit";
 
-export type PointerPosition = { x: number; y: number };
-
 type SceneProps = PoseProps & {
-  pointer: RefObject<PointerPosition>;
+  turntable: RefObject<Turntable>;
   /** Hands back a function that draws one more frame. The scene draws nothing until asked. */
   connect: (redraw: () => void) => void;
   onReady: () => void;
@@ -40,28 +39,22 @@ function Lamps() {
   );
 }
 
-/** Holds the whole rack, turns it as the page scrolls and leans it towards the mouse. */
-function Rig({ pose, pointer, children }: Pick<SceneProps, "pose" | "pointer"> & { children: ReactNode }) {
+/** Holds the whole rack where scrolling has put it, turned by however much the visitor has turned it. */
+function Rig({ pose, turntable, children }: Pick<SceneProps, "pose" | "turntable"> & { children: ReactNode }) {
   const turn = useRef<Group>(null);
   const stack = useRef<Group>(null);
-  const eased = useRef<PointerPosition>({ x: 0, y: 0 });
 
   useFrame(({ invalidate }, delta) => {
     if (!turn.current || !stack.current) return;
     const { yaw, pitch, scale, shift, lift, centre } = pose.current;
-    const target = pointer.current;
-    const position = eased.current;
-    const step = 1 - Math.exp(-7 * Math.min(delta, 0.05));
-    position.x += (target.x - position.x) * step;
-    position.y += (target.y - position.y) * step;
+    const byHand = turntable.current;
+    // After a rest, the time since the last frame says nothing about how fast to move.
+    if (byHand.step(Math.min(delta, 1 / 30))) invalidate();
 
-    turn.current.rotation.set(pitch + position.y * 0.05, yaw + position.x * 0.1, 0);
+    turn.current.rotation.set(pitch + byHand.pitch, yaw + byHand.yaw, 0);
     turn.current.scale.setScalar(scale);
     turn.current.position.set(shift, lift, 0);
     stack.current.position.y = -centre;
-
-    const remaining = Math.abs(target.x - position.x) + Math.abs(target.y - position.y);
-    if (remaining > 0.003) invalidate();
   });
 
   return (
@@ -133,7 +126,7 @@ function Start({ connect, onReady }: Pick<SceneProps, "connect" | "onReady">) {
   return null;
 }
 
-export default function RackScene({ pose, pointer, connect, onReady, onLost }: SceneProps) {
+export default function RackScene({ pose, turntable, connect, onReady, onLost }: SceneProps) {
   const [prepared, setPrepared] = useState(false);
   const finishPreparing = useCallback(() => setPrepared(true), []);
   return (
@@ -152,7 +145,7 @@ export default function RackScene({ pose, pointer, connect, onReady, onLost }: S
     >
       <Lamps />
       <Suspense fallback={null}>
-        <Rig pose={pose} pointer={pointer}>
+        <Rig pose={pose} turntable={turntable}>
           <Floor pose={pose} />
           {UNITS.map((placement) => (
             <Unit key={placement.id} pose={pose} placement={placement} />

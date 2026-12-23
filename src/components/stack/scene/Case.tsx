@@ -23,6 +23,13 @@ const DEPTH = FRONT - BACK;
 const MIDDLE = (FRONT + BACK) / 2;
 const SIDES = [-1, 1] as const;
 
+/** The two sides and the back. Each is a perforated sheet in front of a dark lining. */
+const PANELS: { width: number; turn: number; position: [number, number, number] }[] = [
+  { width: DEPTH, turn: -Math.PI / 2, position: [-HALF_WIDTH, 0, MIDDLE] },
+  { width: DEPTH, turn: Math.PI / 2, position: [HALF_WIDTH, 0, MIDDLE] },
+  { width: RACK.width, turn: Math.PI, position: [0, 0, BACK] },
+];
+
 /** Straight edges of the case and door, joined so that each fades as one object. */
 function createCaseParts() {
   const bar = (size: [number, number, number], at: [number, number, number]) => {
@@ -42,12 +49,16 @@ function createCaseParts() {
     ),
   );
 
+  // The back opens as two doors that meet in the middle, each with a handle.
+  const seam = bar([0.05, DOOR.height, 0.04], [0, 0, BACK - 0.012]);
+  const rearHandles = SIDES.map((side) => bar([0.03, 0.42, 0.05], [side * 0.075, -0.2, BACK - 0.04]));
+
   const { width, height } = DOOR;
   const edge = 0.03;
   const handleX = -width / 2 + 0.062;
   return {
-    frame: mergeGeometries([top, ...posts]),
-    base: mergeGeometries([bottom, ...feet]),
+    frame: mergeGeometries([top, ...posts, seam]),
+    base: mergeGeometries([bottom, ...feet, ...rearHandles]),
     doorEdge: mergeGeometries([
       bar([width, edge, 0.05], [0, height / 2 - edge / 2, -0.02]),
       bar([width, edge, 0.05], [0, -height / 2 + edge / 2, -0.02]),
@@ -74,25 +85,28 @@ function useEachFrame<Item>(update: (item: Item) => void) {
   }, []);
 }
 
-/** The rack itself: a door that carries the portrait, two side panels and a frame. */
+/** The rack itself: a door that carries the portrait, perforated panels and a frame. */
 export function Case({ pose }: PoseProps) {
   const portrait = useLoader(TextureLoader, "/images/portrait-map.png");
   const { parts, glow } = useMemo(() => ({ parts: createCaseParts(), glow: createInteriorGlow() }), []);
-  const { door, side } = useMemo(() => {
+  const { door, panels } = useMemo(() => {
     const map = portrait.clone();
     map.generateMipmaps = false;
     map.minFilter = LinearFilter;
     map.needsUpdate = true;
     return {
       door: new PerforatedMaterial({ ...DOOR, color: METAL.sheet, portrait: map }),
-      side: new PerforatedMaterial({
-        width: DEPTH,
-        height: DOOR.height,
-        margin: 0.16,
-        pitch: 0.042,
-        hole: 0.3,
-        color: METAL.casing,
-      }),
+      panels: PANELS.map(
+        ({ width }) =>
+          new PerforatedMaterial({
+            width,
+            height: DOOR.height,
+            margin: 0.16,
+            pitch: 0.042,
+            hole: 0.3,
+            color: METAL.casing,
+          }),
+      ),
     };
   }, [portrait]);
 
@@ -121,15 +135,15 @@ export function Case({ pose }: PoseProps) {
         <meshBasicMaterial ref={lining} map={glow} transparent toneMapped={false} />
       </mesh>
 
-      {SIDES.map((direction) => (
-        <group key={direction} rotation-y={(direction * Math.PI) / 2} position={[direction * HALF_WIDTH, 0, MIDDLE]}>
+      {PANELS.map(({ width, turn, position }, index) => (
+        <group key={turn} rotation-y={turn} position={position}>
           <mesh position={[0, 0, -0.05]} renderOrder={1}>
-            <planeGeometry args={[DEPTH, DOOR.height]} />
+            <planeGeometry args={[width, DOOR.height]} />
             <meshBasicMaterial ref={lining} color={METAL.interior} transparent toneMapped={false} />
           </mesh>
           <mesh renderOrder={2}>
-            <planeGeometry args={[DEPTH, DOOR.height]} />
-            <primitive object={side} attach="material" ref={sheet} />
+            <planeGeometry args={[width, DOOR.height]} />
+            <primitive object={panels[index]} attach="material" ref={sheet} />
           </mesh>
         </group>
       ))}
