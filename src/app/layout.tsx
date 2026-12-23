@@ -1,20 +1,37 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
+import localFont from "next/font/local";
 import { meta, person } from "@/content/site";
 import "./globals.css";
 
-const archivo = Archivo({
-  subsets: ["latin"],
-  axes: ["wdth"],
+/** Made by execution/prepare_font.py, which leaves out what the site doesn’t use. */
+const archivo = localFont({
+  src: "./fonts/archivo.woff2",
+  weight: "400 750",
+  declarations: [{ prop: "font-stretch", value: "72% 125%" }],
   variable: "--font-archivo",
   display: "swap",
 });
 
+/** Where the site is live. Vercel fills this in, and it changes by itself once the domain is connected. */
+const liveAddress = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+
 export const metadata: Metadata = {
-  metadataBase: new URL(meta.url),
+  metadataBase: new URL(liveAddress ? `https://${liveAddress}` : meta.url),
   title: meta.title,
   description: meta.description,
   authors: [{ name: person.name }],
+  alternates: { canonical: "/" },
+  // What LinkedIn and others show with a link to the site.
+  openGraph: {
+    type: "website",
+    locale: "en_GB",
+    url: "/",
+    siteName: person.name,
+    title: meta.title,
+    description: meta.description,
+    images: [{ url: "/images/share.jpg", width: 1200, height: 630, alt: meta.shareImageDescription }],
+  },
+  twitter: { card: "summary_large_image" },
   // Keeps the unfinished site out of search engines. Remove at launch.
   robots: { index: false, follow: false },
 };

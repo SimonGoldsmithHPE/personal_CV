@@ -1,13 +1,44 @@
+import { PageCables } from "@/components/cabling/PageCables";
+import { Contact } from "@/components/sections/Contact";
+import { Economics } from "@/components/sections/Economics";
+import { Presenting } from "@/components/sections/Presenting";
+import { Skills } from "@/components/sections/Skills";
+import { Tools } from "@/components/sections/Tools";
 import { LayerCaption } from "@/components/stack/LayerCaption";
 import { RackStill } from "@/components/stack/RackStill";
 import { StackTour } from "@/components/stack/StackTour";
-import { contact, footer, layers, opening, person } from "@/content/site";
+import { footer, layers, meta, navigation, opening, person } from "@/content/site";
+
+/** One cable for each section below the rack, in the same order and colours as its layers. */
+const cables = layers.map(({ id }) => id);
+
+/** Tells search engines who the page is about, in the format they share (schema.org). */
+const profile = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: person.name,
+    jobTitle: person.jobTitle,
+    worksFor: { "@type": "Organization", name: layers[0].roles[0].employer },
+    description: meta.description,
+    image: `${meta.url}/images/photo-portrait.webp`,
+    url: meta.url,
+    sameAs: [person.linkedIn],
+  },
+};
 
 export default function Page() {
   return (
     <>
+      <script
+        type="application/ld+json"
+        // Every word in it is from this site’s own files. Escaping < stops any of them ending the script early.
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profile).replace(/</g, "\\u003c") }}
+      />
+
       <a className="skip-link" href="#main">
-        Skip to main content
+        {navigation.skip}
       </a>
 
       <header className="site-header">
@@ -15,8 +46,9 @@ export default function Page() {
           {person.name}
         </a>
         <nav aria-label="Main">
-          <a href={`#${layers[0].id}`}>Career</a>
-          <a href="#contact">Contact</a>
+          <a href={`#${layers[0].id}`}>{navigation.career}</a>
+          <a href="#skills">{navigation.skills}</a>
+          <a href="#contact">{navigation.contact}</a>
         </nav>
       </header>
 
@@ -43,21 +75,18 @@ export default function Page() {
           ))}
         </StackTour>
 
-        <section className="contact" id="contact" aria-labelledby="contact-title">
-          <h2 id="contact-title" className="section-title">
-            {contact.title}
-          </h2>
-          <p>{contact.introduction}</p>
-          <p className="actions">
-            <a className="button" href={person.linkedIn}>
-              {contact.linkedInLabel}
-            </a>
-          </p>
-        </section>
+        <PageCables colours={cables}>
+          <Economics colour={cables[0]} />
+          <Presenting colour={cables[1]} />
+          <Tools colour={cables[2]} />
+          <Skills colour={cables[3]} />
+          <Contact colour={cables[4]} />
+        </PageCables>
       </main>
 
       <footer className="site-footer">
         <p>{footer.disclaimer}</p>
+        <a href="#top">{navigation.backToTop}</a>
       </footer>
     </>
   );

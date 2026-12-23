@@ -1,0 +1,524 @@
+/* Everything below the rack. Imported by globals.css into the components layer. */
+
+/* The cables that carry on from the rack. Their routes are worked out in src/components/cabling. */
+.rest {
+  position: relative;
+  z-index: 0;
+  --cable: 0.42rem;
+}
+.page-cables {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+  display: none;
+}
+.rest[data-cables] .page-cables {
+  display: block;
+}
+.page-cables g[hidden] {
+  display: none;
+}
+.page-cables path {
+  fill: none;
+  stroke: var(--fibre);
+  stroke-width: var(--cable);
+  stroke-linejoin: round;
+}
+.page-cables rect {
+  x: -0.85rem;
+  y: -0.55rem;
+  width: 0.85rem;
+  height: 1.1rem;
+  rx: 2px;
+  fill: var(--color-ink);
+}
+
+/* What every section shares */
+.section {
+  position: relative;
+  padding: 4.5rem var(--gutter);
+}
+/* Room for the cables to sweep across from the rack */
+.section-tokenomics {
+  padding-top: 19rem;
+}
+.section-heading {
+  --title-size: clamp(1.65rem, 8.2vw, 3.1rem);
+  position: relative;
+}
+.section-title {
+  font-size: var(--title-size);
+  font-weight: 700;
+  font-stretch: calc(72% + 46% * var(--open));
+  line-height: 1.05;
+  letter-spacing: -0.024em;
+}
+.section-title span {
+  display: block;
+  white-space: nowrap;
+}
+.section-heading .plug {
+  top: calc(var(--title-size) * 0.42);
+}
+.rest[data-cables="margin"] .plug {
+  visibility: hidden;
+}
+.lead {
+  margin-top: 1.1rem;
+  max-width: 36rem;
+  font-size: 1.12rem;
+  text-wrap: pretty;
+}
+.list-title {
+  font-size: 1.25rem;
+  font-weight: 680;
+  font-stretch: 108%;
+  letter-spacing: -0.01em;
+}
+.marked {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.8rem;
+  max-width: 36rem;
+}
+.marked li {
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--fibre);
+  text-wrap: pretty;
+}
+.dated {
+  margin-top: 1rem;
+  display: grid;
+  gap: 0.9rem;
+}
+.dated li {
+  display: grid;
+  grid-template-columns: var(--years, 3.4rem) minmax(0, 1fr);
+  column-gap: 0.9rem;
+}
+.dated .year {
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+}
+.dated strong {
+  font-weight: 640;
+}
+.dated p {
+  color: var(--color-soft);
+  text-wrap: pretty;
+}
+
+/* Tokenomics */
+.quote {
+  margin-top: 1.8rem;
+  max-width: 36rem;
+  padding-left: 1.1rem;
+  border-left: 3px solid var(--fibre);
+}
+.quote blockquote {
+  font-size: 1.12rem;
+  font-weight: 560;
+  text-wrap: pretty;
+}
+.quote figcaption {
+  margin-top: 0.5rem;
+  color: var(--color-soft);
+  font-size: 0.94rem;
+}
+.quote a {
+  color: var(--color-ink);
+  text-decoration: underline;
+}
+.quote a:hover {
+  text-decoration-thickness: 2px;
+}
+.token-figure {
+  margin-top: 2.5rem;
+}
+.stacks {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+.layer-top {
+  fill: var(--color-fibre-ai);
+}
+.layer-near {
+  fill: #86b11c;
+}
+.layer-side {
+  fill: #5d8210;
+}
+.stacks text {
+  fill: var(--color-ink);
+  font-size: 92px;
+  font-weight: 700;
+  font-stretch: 118%;
+  letter-spacing: -0.03em;
+  text-anchor: middle;
+  dominant-baseline: central;
+}
+.stacks .layer-word {
+  font-size: 46px;
+  letter-spacing: -0.015em;
+}
+.today-level {
+  fill: none;
+  stroke: var(--color-ink);
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+}
+.bills {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.75rem;
+  text-align: center;
+  font-size: 1.12rem;
+  font-weight: 640;
+}
+.sliders {
+  margin-top: 1.6rem;
+  display: grid;
+  /* Side by side only where each has room for its label and value. */
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 15.5rem), 1fr));
+  gap: 1.2rem 2.2rem;
+}
+.slider {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: baseline;
+  row-gap: 0.35rem; /* Keeps the focus ring off the label. */
+}
+.slider label {
+  font-weight: 640;
+}
+.slider-value {
+  color: var(--color-soft);
+  font-variant-numeric: tabular-nums;
+}
+.slider input {
+  --plug: 1.1rem;
+  grid-column: 1 / -1;
+  appearance: none;
+  height: 2.6rem;
+  margin: 0;
+  background: none;
+  cursor: grab;
+  touch-action: pan-y;
+}
+.slider input:active {
+  cursor: grabbing;
+}
+/* The cable reaches the plug. Beyond it there is only a groove. */
+.slider input::-webkit-slider-runnable-track {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(var(--fibre) 0 0) 0 / calc(var(--plug) / 2 + var(--share) * (100% - var(--plug))) 100% no-repeat var(--color-line);
+}
+.slider input::-moz-range-track {
+  height: 0.5rem;
+  border-radius: 0.25rem;
+  background: linear-gradient(var(--fibre) 0 0) 0 / calc(var(--plug) / 2 + var(--share) * (100% - var(--plug))) 100% no-repeat var(--color-line);
+}
+.slider input::-webkit-slider-thumb {
+  appearance: none;
+  width: var(--plug);
+  height: 1.7rem;
+  margin-top: -0.6rem;
+  border-radius: 3px;
+  background: var(--color-ink);
+}
+.slider input::-moz-range-thumb {
+  width: var(--plug);
+  height: 1.7rem;
+  border: 0;
+  border-radius: 3px;
+  background: var(--color-ink);
+}
+/* High contrast mode takes away background colours, which is all that a slider is made of. */
+@media (forced-colors: active) {
+  .slider input::-webkit-slider-runnable-track {
+    background: GrayText;
+  }
+  .slider input::-moz-range-track {
+    background: GrayText;
+  }
+  .slider input::-webkit-slider-thumb {
+    background: CanvasText;
+  }
+  .slider input::-moz-range-thumb {
+    background: CanvasText;
+  }
+}
+.figure-note {
+  margin-top: 1rem;
+  max-width: 40rem;
+  color: var(--color-soft);
+  font-size: 0.94rem;
+  text-wrap: pretty;
+}
+
+/* Photos */
+@property --hole {
+  syntax: "<number>";
+  inherits: false;
+  initial-value: 150;
+}
+.photo img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.photo figcaption {
+  margin-top: 0.55rem;
+  color: var(--color-soft);
+  font-size: 0.94rem;
+}
+/* Two offset grids of round holes. 100 is where neighbouring holes meet. */
+.photo-frame[data-holes] {
+  --grid: 0.62rem;
+  --round: radial-gradient(circle closest-side, #000 calc(var(--hole) * 1% - 0.6px), #0000 calc(var(--hole) * 1%));
+  mask: var(--round) 0 0 / var(--grid) var(--grid), var(--round) calc(var(--grid) / 2) calc(var(--grid) / 2) / var(--grid) var(--grid);
+}
+.photo-frame[data-holes="small"] {
+  --hole: 34;
+}
+.photo-frame[data-holes="open"] {
+  animation: open-holes 1100ms cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+/* Leave the mask itself out of this. Animating it would stop the holes from changing size. */
+@keyframes open-holes {
+  from {
+    --hole: 34;
+  }
+  to {
+    --hole: 104;
+  }
+}
+
+/* Presenting */
+.photos {
+  display: grid;
+  grid-template-columns: 6fr 5fr;
+  gap: 1rem;
+  align-items: start;
+}
+.large-photo {
+  margin: 2rem calc(var(--gutter) * -1) 0;
+}
+.photo-roadshow figcaption {
+  padding-inline: var(--gutter);
+}
+.people,
+.photos,
+.events {
+  margin-top: 2.6rem;
+}
+
+/* Tools: the fronts of two pieces of equipment */
+.panels {
+  container-type: inline-size;
+  margin-top: 1.8rem;
+  display: grid;
+  gap: 0.35rem;
+  --edge: 1.6rem;
+}
+.panels li {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  min-height: 7.2rem;
+  padding: 1rem calc(var(--edge) + 0.9rem) 1rem calc(var(--edge) + 2rem);
+  border-radius: 3px;
+  /* A screw in every corner of the mounting edges, which are a shade darker than the panel. */
+  --screw: radial-gradient(circle, var(--color-ink) 0.19rem, #0000 0.22rem);
+  --screws: var(--screw) 0 0 / var(--edge) 1.9rem no-repeat, var(--screw) 100% 0 / var(--edge) 1.9rem no-repeat,
+    var(--screw) 0 100% / var(--edge) 1.9rem no-repeat, var(--screw) 100% 100% / var(--edge) 1.9rem no-repeat;
+  background:
+    var(--screws),
+    linear-gradient(90deg, #d3dade var(--edge), #aeb8be 0 calc(var(--edge) + 1px), #0000 0 calc(100% - var(--edge) - 1px), #aeb8be 0 calc(100% - var(--edge)), #d3dade 0),
+    linear-gradient(#f7f9fa, #e6ebee);
+  box-shadow: 0 0.6rem 1.6rem -0.8rem rgb(27 33 37 / 0.5);
+  font-size: 1.3rem;
+  font-weight: 680;
+  font-stretch: 112%;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+
+/* A handle in the colour of the cable, and a perforated grille like the rack door */
+.panels li::before {
+  content: "";
+  position: absolute;
+  inset: 1.15rem auto 1.15rem calc(var(--edge) + 0.75rem);
+  width: 0.42rem;
+  border-radius: 1px;
+  background: var(--fibre);
+}
+.panels li::after {
+  --vent: radial-gradient(circle, #11191e 0.15rem, #0000 0.18rem);
+  content: "";
+  /* Whatever the longest name leaves free, which on a phone is nothing. */
+  flex: none;
+  width: clamp(0rem, 100cqi - 24rem, 9.5rem);
+  align-self: stretch;
+  margin-block: 0.1rem;
+  background: var(--vent) 0 0 / 0.5rem 0.86rem, var(--vent) 0.25rem 0.43rem / 0.5rem 0.86rem;
+}
+
+/* Skills and training */
+.skills {
+  margin-top: 1.4rem;
+  display: grid;
+  gap: 1.3rem;
+}
+.skills dt {
+  font-weight: 680;
+  font-stretch: 108%;
+}
+.skills dd {
+  font-size: 1.12rem;
+  text-wrap: pretty;
+}
+.training {
+  margin-top: 2.8rem;
+  --years: 5.6rem;
+}
+
+/* Contact */
+.contact-form {
+  margin-top: 1.6rem;
+  display: grid;
+  gap: 1.1rem;
+  max-width: 36rem;
+}
+.field {
+  display: grid;
+  gap: 0.35rem;
+}
+.field label {
+  font-weight: 640;
+}
+.field input,
+.field textarea {
+  width: 100%;
+  padding: 0.65rem 0.8rem;
+  border: 2px solid var(--color-ink);
+  border-radius: 4px;
+  background: var(--color-light);
+}
+.field textarea {
+  resize: vertical;
+  min-height: 7rem;
+}
+.field [aria-invalid] {
+  border-color: #b3261e;
+}
+.problem {
+  color: #a32018;
+  font-weight: 560;
+}
+.tick {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 2.6rem;
+}
+.tick input {
+  width: 1.5rem;
+  height: 1.5rem;
+  accent-color: var(--color-ink);
+}
+.decoy {
+  position: absolute;
+  left: -100vw;
+}
+.contact-form .actions {
+  margin-top: 0.3rem;
+}
+.privacy {
+  color: var(--color-soft);
+  font-size: 0.94rem;
+  text-wrap: pretty;
+}
+.sent {
+  margin-top: 1.6rem;
+  max-width: 36rem;
+  padding: 1.4rem 1.5rem 1.6rem;
+  border-radius: 4px;
+  background: var(--color-light);
+}
+.sent h3 {
+  font-size: 1.5rem;
+  font-weight: 700;
+  font-stretch: 112%;
+}
+.sent p {
+  margin-block: 0.4rem 1.2rem;
+}
+.photo-portrait {
+  margin-top: 3rem;
+  max-width: 26rem;
+}
+
+/* Text on the left, and whatever goes with it on the right */
+@media (min-width: 64rem) {
+  .section {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    column-gap: 5rem;
+    padding-block: 8rem;
+  }
+  .section-tokenomics {
+    padding-top: 34svh;
+  }
+  .section-heading {
+    --title-size: clamp(2.3rem, 3.9vw, 4.2rem);
+  }
+  .lead {
+    font-size: 1.16rem;
+  }
+  .token-figure,
+  .panels,
+  .photo-portrait {
+    margin-top: 0;
+  }
+  .photo-portrait {
+    max-width: none;
+  }
+
+  /* The large photo stays in view beside the first list. The other two are beside the events they show. */
+  .people,
+  .events {
+    grid-column: 1;
+  }
+  .large-photo {
+    grid-area: 1 / 2 / span 2;
+    margin-block: 0;
+    margin-left: 0;
+  }
+  .photo-roadshow {
+    position: sticky;
+    top: 3rem;
+  }
+  .photos {
+    grid-area: 3 / 2;
+    grid-template-columns: 1fr 1fr;
+  }
+  .photo-roadshow figcaption {
+    padding-left: 0;
+  }
+
+  .section-skills .section-text {
+    grid-column: 1 / -1;
+  }
+  .skills,
+  .training {
+    margin-top: 1.8rem;
+  }
+}

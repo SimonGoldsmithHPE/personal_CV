@@ -1,4 +1,4 @@
-import { glide, settled, type Moving } from "./glide";
+import { glide, settled, type Moving } from "@/lib/glide";
 
 /** Radians turned for each pixel dragged. Dragging across the closed rack turns it half-way round. */
 const DRAG = 0.0068;

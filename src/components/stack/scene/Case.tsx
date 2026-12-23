@@ -87,7 +87,7 @@ function useEachFrame<Item>(update: (item: Item) => void) {
 
 /** The rack itself: a door that carries the portrait, perforated panels and a frame. */
 export function Case({ pose }: PoseProps) {
-  const portrait = useLoader(TextureLoader, "/images/portrait-map.png");
+  const portrait = useLoader(TextureLoader, "/images/portrait-map.webp");
   const { parts, glow } = useMemo(() => ({ parts: createCaseParts(), glow: createInteriorGlow() }), []);
   const { door, panels } = useMemo(() => {
     const map = portrait.clone();

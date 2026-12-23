@@ -18,6 +18,12 @@ export function glide(moving: Moving, goal: number, softness: number, seconds: n
   moving.speed = (moving.speed - stiffness * push) * decay;
 }
 
+/**
+ * Seconds since the last frame. After a pause it counts as a short one, so that nothing leaps. The
+ * first can even be negative, because a busy page starts its frame before the clock is read.
+ */
+export const secondsSince = (last: number, now: number) => Math.min(Math.max(now - last, 0), 40) / 1000;
+
 /** Whether it has arrived and stopped, as far as anyone could see. */
 export const settled = ({ value, speed }: Moving, goal: number) =>
   Math.abs(value - goal) < 0.0005 && Math.abs(speed) < 0.002;

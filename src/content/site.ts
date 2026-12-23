@@ -31,7 +31,6 @@ export type Layer = {
 export const person = {
   name: "Simon Goldsmith",
   jobTitle: "Principal Solutions Architect, HPE Private Cloud AI",
-  location: "Bristol, UK",
   linkedIn: "https://www.linkedin.com/in/simon-goldsmith-65709b1a7",
 } as const;
 
@@ -40,6 +39,17 @@ export const meta = {
   title: "Simon Goldsmith, Principal Solutions Architect for Private Cloud AI",
   description:
     "Simon Goldsmith advises organisations on enterprise AI: the strategy, the business case and the infrastructure it needs. Over 25 years in enterprise IT.",
+  /** For people who can’t see the picture that LinkedIn and others show with a link to the site. */
+  shareImageDescription:
+    "Simon Goldsmith, Principal Solutions Architect, HPE Private Cloud AI. “I worked my way up the stack to enterprise AI.” The words are beside an equipment rack. The holes in its steel door form Simon’s portrait, with coloured fibre-optic cables behind it.",
+} as const;
+
+export const navigation = {
+  skip: "Skip to main content",
+  career: "Career",
+  skills: "Skills",
+  contact: "Contact",
+  backToTop: "Back to the top",
 } as const;
 
 export const opening = {
@@ -87,7 +97,7 @@ export const layers: Layer[] = [
     period: "2021 to 2025",
     startYear: "2021",
     summary:
-      "I was one of a small number of Strategic Digital Advisors at HPE in the UK and Ireland. I was also global lead solutions architect for several of HPE’s largest European investment banks, presenting up to C-suite level.",
+      "I was one of a small number of Strategic Digital Advisors at HPE in the UK and Ireland. I was also global lead solutions architect for several of HPE’s largest European investment banking customers, presenting up to C-suite level.",
     roles: [
       {
         title: "Enterprise Architect and Lead Solutions Advisor",
@@ -107,7 +117,7 @@ export const layers: Layer[] = [
     period: "2018 to 2021",
     startYear: "2018",
     summary:
-      "I was a global presales specialist for HPE’s storage and data platforms, including work with large financial services customers.",
+      "I was a global presales specialist for HPE’s storage and data platforms, and worked with large financial services customers.",
     roles: [
       {
         title: "Global Storage Presales Specialist",
@@ -174,7 +184,7 @@ export const layers: Layer[] = [
 ];
 
 export const economics = {
-  title: "Cheaper tokens, bigger bills",
+  title: ["Cheaper tokens,", "bigger bills"],
   paragraphs: [
     "AI usage is measured in tokens. The price of a token keeps falling, but organisations use far more of them, so the total bill can still rise. Tokenomics is the economics of running AI at that scale.",
     "I’m the lead author of HPE’s presentation materials on the subject. They became the basis for assets across HPE, and I’ve presented HPE’s point of view at AI Summit London and at HPE and NVIDIA AI Roadshow events.",
@@ -187,33 +197,77 @@ export const economics = {
   },
 } as const;
 
-export type Talk = { year: string; event: string; detail: string };
+/** The working figure beside the text on tokenomics. The numbers in it are only an example. */
+export const tokenFigure = {
+  /** Printed on top of the two stacks. The second also says how many times as many tokens it holds. */
+  today: "Today",
+  tokens: "tokens",
+  todaysBill: "Today’s bill",
+  /** Under the second stack. `times` compares the new bill with today’s: 2 is double. */
+  bill: (times: number) => {
+    if (times === 1) return "The same bill as today";
+    return times > 1 ? `${times} times today’s bill` : `${Math.round((1 - times) * 100)}% less than today’s bill`;
+  },
+  price: "Price per token",
+  priceValue: (percentLower: number) => (percentLower === 0 ? "same as today" : `${percentLower}% lower`),
+  use: "Tokens used",
+  useValue: (times: number) => (times === 1 ? "same as today" : `${times} times as many`),
+  explanation:
+    "The height of a stack is the bill. Cheaper tokens make each layer thinner, and using more tokens adds layers. These numbers are only an example, so move the sliders and try your own.",
+} as const;
 
-export const talks: { title: string; items: Talk[]; also: string[] } = {
-  title: "On stage",
-  items: [
-    { year: "2026", event: "AI Summit London", detail: "HPE’s point of view on AI tokenomics" },
-    { year: "2026", event: "HPE and NVIDIA AI Roadshow", detail: "AI tokenomics, at several events" },
-    {
-      year: "2026",
-      event: "HPE TechJam",
-      detail: "Breakout session at HPE’s European technical conference for employees and partners",
+/** Presenting as part of the job: executives and customers first, then conferences and events. */
+export const presenting = {
+  title: "Presenting",
+  introduction:
+    "Explaining technology is part of my job, whether that means a proposal to a bank’s C-suite or a breakout session at a conference.",
+  people: {
+    title: "Executives, customers and colleagues",
+    items: [
+      "Presented to managing directors, senior vice presidents and C-suite leaders at several of HPE’s largest European investment banking customers.",
+      "Designed, built and delivered more than 10 Digital Next Advisory sessions with customers on their digital transformation.",
+      "Held more than 20 digital transformation sessions with customers at HPE Discover Barcelona in 2024 and 2025.",
+      "Presented sessions on Private Cloud AI to HPE’s HPC and AI, compute and storage technical communities.",
+      "On the roster for AI discussions at HPE’s Customer Innovation Centre.",
+      "Contributor to HPE TechCon, HPE’s flagship internal technical innovation conference, in 2021 and 2024, and abstract reviewer in 2025 and 2026.",
+      "Technology mentor on HPE’s Early Careers programme.",
+    ],
+  },
+  events: {
+    title: "Conferences and events",
+    items: [
+      { year: "2026", name: "AI Summit London", detail: "HPE’s point of view on AI tokenomics" },
+      { year: "2026", name: "HPE and NVIDIA AI Roadshow", detail: "AI tokenomics, at several events" },
+      {
+        year: "2026",
+        name: "HPE TechJam, Vienna",
+        detail: "Breakout session at HPE’s European technical conference for employees and partners",
+      },
+      {
+        year: "2025",
+        name: "HPE Discover Barcelona",
+        detail: "Breakout session at HPE’s European customer conference",
+      },
+      { year: "2019", name: "VMworld Europe", detail: "Breakout session to around 100 delegates" },
+      { year: "2019", name: "Sibos", detail: "Represented HPE at the global financial services conference" },
+    ],
+  },
+  /** The names match the files in public/images/. */
+  photos: {
+    roadshow: {
+      caption: "HPE and NVIDIA AI Roadshow, London, 2026",
+      alt: "Simon Goldsmith points to a large screen while presenting to a seated audience, seen from the back of the room through green plants.",
     },
-    {
-      year: "2025",
-      event: "HPE Discover Barcelona",
-      detail: "Breakout session at HPE’s European customer conference",
+    discover: {
+      caption: "HPE Discover Barcelona, 2025",
+      alt: "Simon Goldsmith speaks into a microphone, with one hand raised to make a point.",
     },
-    { year: "2019", event: "VMworld Europe", detail: "Breakout session to around 100 delegates" },
-  ],
-  also: [
-    "Led more than 20 digital transformation sessions with customers at HPE Discover Barcelona in 2024 and 2025.",
-    "On the speaker roster for AI at HPE’s Customer Innovation Centre.",
-    "Contributor to HPE TechCon, HPE’s flagship internal technical innovation conference, in 2021 and 2024, and abstract reviewer in 2025 and 2026.",
-    "Represented HPE at Sibos 2019, the global financial services conference.",
-    "Technology mentor on HPE’s Early Careers programme.",
-  ],
-};
+    techjam: {
+      caption: "HPE TechJam, Vienna, 2026",
+      alt: "Simon Goldsmith stands on a wooden stage with a microphone, beside a large screen.",
+    },
+  },
+} as const;
 
 export const built = {
   title: "Tools I’ve built",
@@ -260,6 +314,32 @@ export const contact = {
   introduction:
     "If you’d like to talk about enterprise AI or AI economics, send me a message.",
   linkedInLabel: "Message me on LinkedIn",
+  portraitDescription: "Simon Goldsmith, wearing glasses, a navy suit and a blue tie, smiles at the camera.",
+} as const;
+
+/** The form appears once the site has been connected to an email service. See .env.example. */
+export const contactForm = {
+  name: "Your name",
+  email: "Your email address",
+  message: "Message",
+  cv: "Please send me your CV",
+  send: "Send message",
+  sending: "Sending…",
+  privacy:
+    "I’ll only use your details to reply to you. Resend, the service that emails me your message, keeps a copy for 30 days.",
+  sentTitle: "Message sent",
+  sentText: (name: string, email: string) => `Thank you, ${name}. I’ll reply to ${email}.`,
+  another: "Send another message",
+  leaveEmpty: "Leave this box empty",
+  problems: {
+    name: "Enter your name.",
+    email: "Enter your full email address, such as name@example.com.",
+    message: "Write a message, or tick the box to ask for my CV.",
+    tooLong: (limit: number) => `Shorten this to ${limit.toLocaleString("en-GB")} characters or fewer.`,
+    tooMany: "This form can’t take any more messages right now. Wait ten minutes, or message me on LinkedIn.",
+    failed: "Your message wasn’t sent, because something went wrong on this site. Try again, or message me on LinkedIn.",
+    lost: "Your message may not have been sent. Check your connection and try again. If that doesn’t work, message me on LinkedIn.",
+  },
 } as const;
 
 export const footer = {

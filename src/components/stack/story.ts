@@ -1,6 +1,6 @@
 import gsap from "gsap";
 import type { Caption } from "./captions";
-import { glide, settled, type Moving } from "./glide";
+import { glide, settled, type Moving } from "@/lib/glide";
 import { resetPose, type Framing, type Pose } from "./pose";
 import { UNITS } from "./scene/dimensions";
 

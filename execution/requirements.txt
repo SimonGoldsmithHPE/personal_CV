@@ -1,2 +1,3 @@
+fonttools[woff]>=4.60,<5
 pillow>=12,<13
 playwright>=1.50,<2
