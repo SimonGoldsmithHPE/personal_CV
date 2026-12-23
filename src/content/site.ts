@@ -97,7 +97,7 @@ export const layers: Layer[] = [
     period: "2021 to 2025",
     startYear: "2021",
     summary:
-      "I was one of a small number of Strategic Digital Advisors at HPE in the UK and Ireland. I was also global lead solutions architect for several of HPE’s largest European investment banking customers, presenting up to C-suite level.",
+      "I was one of a small number of Strategic Digital Advisors at HPE in the UK and Ireland. I was also global lead solutions architect for several of HPE’s largest European investment banking customers, presenting up to C‑suite level.",
     roles: [
       {
         title: "Enterprise Architect and Lead Solutions Advisor",
@@ -220,11 +220,11 @@ export const tokenFigure = {
 export const presenting = {
   title: "Presenting",
   introduction:
-    "Explaining technology is part of my job, whether that means a proposal to a bank’s C-suite or a breakout session at a conference.",
+    "Explaining technology is part of my job, whether that means a proposal to a bank’s C‑suite or a breakout session at a conference.",
   people: {
     title: "Executives, customers and colleagues",
     items: [
-      "Presented to managing directors, senior vice presidents and C-suite leaders at several of HPE’s largest European investment banking customers.",
+      "Presented to managing directors, senior vice presidents and C‑suite leaders at several of HPE’s largest European investment banking customers.",
       "Designed, built and delivered more than 10 Digital Next Advisory sessions with customers on their digital transformation.",
       "Held more than 20 digital transformation sessions with customers at HPE Discover Barcelona in 2024 and 2025.",
       "Presented sessions on Private Cloud AI to HPE’s HPC and AI, compute and storage technical communities.",
@@ -289,7 +289,7 @@ export const skills = {
     },
     {
       name: "Advisory",
-      items: "Digital transformation strategy, C-suite engagement, workshops, business cases, TCO and ROI",
+      items: "Digital transformation strategy, C‑suite engagement, workshops, business cases, TCO and ROI",
     },
     {
       name: "Sectors",

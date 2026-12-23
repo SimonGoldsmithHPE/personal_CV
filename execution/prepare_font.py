@@ -33,7 +33,7 @@ RANGES = {"wght": (400, 750), "wdth": (72, 125)}
 FEATURES = ["kern", "liga", "tnum"]  # spacing between pairs, joined letters, and figures of equal width
 
 KEYBOARD = {chr(code) for code in range(0x20, 0x7F)}  # visitors type in the form, so keep all of these
-PUNCTUATION = set("\u00a0£€©×–—‘’“”…")
+PUNCTUATION = set("\u00a0\u2011£€©×–—‘’“”…")  # the first two are the space and the hyphen that never break
 
 
 def download() -> None:
