@@ -187,7 +187,6 @@ export function StackTour({ still, children }: { still: ReactNode; children: Rea
           <button type="button" aria-label={opening.turnLeft} onClick={() => turnBy(-ARROW_TURN)}>
             <Arrow />
           </button>
-          <span aria-hidden="true">{opening.turnHint}</span>
           <button type="button" aria-label={opening.turnRight} onClick={() => turnBy(ARROW_TURN)}>
             <Arrow flip />
           </button>

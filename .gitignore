@@ -1,6 +1,7 @@
 # Private source material. This repository is public, so none of this may be committed.
 /profile_CV/
 /photos/
+/testimonials/
 
 # Working files that can always be regenerated
 /.tmp/

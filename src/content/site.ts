@@ -5,6 +5,8 @@
  * This repository is public, so only add text that is fit to be published.
  */
 
+import { typeset } from "@/lib/typeset";
+
 /** The five stages of the career, which are also the five layers of the 3D rack. */
 export type LayerId = "ai" | "advisory" | "data" | "storage" | "systems";
 
@@ -41,7 +43,7 @@ export const meta = {
     "Simon Goldsmith advises organisations on enterprise AI: the strategy, the business case and the infrastructure it needs. Over 25 years in enterprise IT.",
   /** For people who can’t see the picture that LinkedIn and others show with a link to the site. */
   shareImageDescription:
-    "Simon Goldsmith, Principal Solutions Architect, HPE Private Cloud AI. “I worked my way up the stack to enterprise AI.” The words are beside an equipment rack. The holes in its steel door form Simon’s portrait, with coloured fibre-optic cables behind it.",
+    "Simon Goldsmith, Principal Solutions Architect, HPE Private Cloud AI. “I worked my way up the stack to enterprise AI”. The words are beside an equipment rack. The holes in its steel door form Simon’s portrait, with coloured fibre-optic cables behind it.",
 } as const;
 
 export const navigation = {
@@ -52,28 +54,27 @@ export const navigation = {
   backToTop: "Back to the top",
 } as const;
 
-export const opening = {
+export const opening = typeset({
   /** Each entry is one line of the headline. */
-  headline: ["I worked my way", "up the stack to", "enterprise AI."],
+  headline: ["I worked my way", "up the stack to", "enterprise AI"],
   introduction:
     "I’m Simon Goldsmith, a Principal Solutions Architect in HPE’s Private Cloud AI team. After more than 25 years in enterprise IT, I advise leaders on AI strategy, the business case and the infrastructure it needs.",
   primaryAction: "Get in touch",
   secondaryAction: "Open the stack",
-  /** The control under the rack. */
-  turnHint: "Drag to turn",
+  /** The two arrows under the rack, read out by screen readers. */
   turnLeft: "Turn the rack left",
   turnRight: "Turn the rack right",
   imageDescription:
     "An equipment rack with a perforated steel door. The holes in the door vary in size to form a portrait of Simon Goldsmith, with coloured fibre-optic cables glowing behind it.",
   openedImageDescription:
     "The rack taken apart. Five pieces of equipment float one above the other, each in its own colour and printed with a year: 2025, 2021, 2018, 2005 and 2000.",
-} as const;
+} as const);
 
 /** Newest first, so scrolling down goes back in time and down the rack. */
-export const layers: Layer[] = [
+export const layers: Layer[] = typeset([
   {
     id: "ai",
-    title: ["Private cloud AI"],
+    title: ["Private Cloud AI"],
     period: "2025 to now",
     startYear: "2025",
     summary:
@@ -106,7 +107,7 @@ export const layers: Layer[] = [
       },
     ],
     highlights: [
-      "Co-led HPE’s Digital Next Advisory programme in the UK and Ireland for three years. It starts with the customer’s business strategy and uses that to set technology priorities.",
+      "Co-led HPE’s Digital Next Advisory programme in the UK and Ireland for three years. It starts with the customer’s business strategy and uses that to set technology priorities, aligned with customers’ initiatives and goals.",
       "Led workshops for a UK consumer bank on its data and AI strategy, an energy supplier on data from its offshore wind farms, and a legal firm on its unstructured documents.",
       "Core member of the architecture team for a 110,000-seat virtual desktop solution for a global investment bank.",
     ],
@@ -181,13 +182,13 @@ export const layers: Layer[] = [
     ],
     highlights: [],
   },
-];
+]);
 
-export const economics = {
+export const economics = typeset({
   title: ["Cheaper tokens,", "bigger bills"],
   paragraphs: [
     "AI usage is measured in tokens. The price of a token keeps falling, but organisations use far more of them, so the total bill can still rise. Tokenomics is the economics of running AI at that scale.",
-    "I’m the lead author of HPE’s presentation materials on the subject. They became the basis for assets across HPE, and I’ve presented HPE’s point of view at AI Summit London and at HPE and NVIDIA AI Roadshow events.",
+    "I spearheaded HPE’s UKIMEA point of view and presentation materials on the subject. They became the basis for assets across HPE, and I’ve presented HPE’s point of view on Tokenomics at multiple industry events.",
   ],
   quote: {
     text: "…whose insights on Tokenomics helped inspire many of the ideas explored in this article.",
@@ -195,7 +196,7 @@ export const economics = {
     linkLabel: "Read the article",
     href: "https://developer.hpe.com/blog/tokenomics-understanding-the-economics-of-enterprise-ai/",
   },
-} as const;
+} as const);
 
 /** The working figure beside the text on tokenomics. The numbers in it are only an example. */
 export const tokenFigure = {
@@ -217,14 +218,15 @@ export const tokenFigure = {
 } as const;
 
 /** Presenting as part of the job: executives and customers first, then conferences and events. */
-export const presenting = {
+export const presenting = typeset({
   title: "Presenting",
   introduction:
     "Explaining technology is part of my job, whether that means a proposal to a bank’s C‑suite or a breakout session at a conference.",
   people: {
-    title: "Executives, customers and colleagues",
+    title: "Executives, customers, partners and colleagues",
     items: [
       "Presented to managing directors, senior vice presidents and C‑suite leaders at several of HPE’s largest European investment banking customers.",
+      "Led multiple AI workshops with customers, including major UK financial institutions and telecoms companies, and Private Cloud AI enablement sessions for partners.",
       "Designed, built and delivered more than 10 Digital Next Advisory sessions with customers on their digital transformation.",
       "Held more than 20 digital transformation sessions with customers at HPE Discover Barcelona in 2024 and 2025.",
       "Presented sessions on Private Cloud AI to HPE’s HPC and AI, compute and storage technical communities.",
@@ -236,8 +238,8 @@ export const presenting = {
   events: {
     title: "Conferences and events",
     items: [
-      { year: "2026", name: "AI Summit London", detail: "HPE’s point of view on AI tokenomics" },
-      { year: "2026", name: "HPE and NVIDIA AI Roadshow", detail: "AI tokenomics, at several events" },
+      { year: "2026", name: "HPE and NVIDIA AI Roadshow", detail: "AI Tokenomics, at several events" },
+      { year: "2026", name: "AI Summit London", detail: "HPE’s point of view on AI Tokenomics" },
       {
         year: "2026",
         name: "HPE TechJam, Vienna",
@@ -267,21 +269,22 @@ export const presenting = {
       alt: "Simon Goldsmith stands on a wooden stage with a microphone, beside a large screen.",
     },
   },
-} as const;
+} as const);
 
-export const built = {
-  title: "Tools I’ve built",
+/** About making colleagues’ work easier, and not about writing software. */
+export const built = typeset({
+  title: ["Ideas that save", "my team time"],
   introduction:
-    "I built two apps in 2026 to help HPE teams explain Private Cloud AI (PCAI) to customers and partners, and to save them time. PCAI teams around the world recognise both.",
+    "When something slows my colleagues down, I look for a better way. In 2026 that led to two apps for HPE Private Cloud AI (PCAI). One explains the whole platform on a single screen. The other answers technical questions that used to mean searching through documents and spreadsheets. PCAI teams around the world recognise both, up to senior vice president level.",
   items: ["PCAI Solution on a Page", "PCAI Platform Lens"],
-} as const;
+} as const);
 
-export const skills = {
+export const skills = typeset({
   title: "Skills",
   groups: [
     {
       name: "AI",
-      items: "Private cloud AI (HPE and NVIDIA), RAG, AI economics (tokenomics), data centre readiness",
+      items: "Private Cloud AI (HPE and NVIDIA), AI factories (at scale and sovereign), RAG, AI economics (Tokenomics), data centre readiness",
     },
     {
       name: "Infrastructure",
@@ -296,10 +299,10 @@ export const skills = {
       items: "Financial services, public sector, security and defence, telecoms, energy",
     },
   ],
-} as const;
+} as const);
 
 /** Keep describing these as training courses, as the CV does. */
-export const training = {
+export const training = typeset({
   title: "Training courses",
   items: [
     { name: "HPE TechPro Badges", detail: "Hybrid cloud, AI, NVIDIA AI and HPE Private Cloud AI", year: "2025, 2026" },
@@ -307,18 +310,18 @@ export const training = {
     { name: "HPE Digital Next Advisory 2.0", detail: "Strategic Digital Advisor", year: "2022" },
     { name: "TOGAF 9.2 Practitioner", detail: "Enterprise architecture", year: "2021" },
   ],
-} as const;
+} as const);
 
-export const contact = {
+export const contact = typeset({
   title: "Get in touch",
   introduction:
     "If you’d like to talk about enterprise AI or AI economics, send me a message.",
   linkedInLabel: "Message me on LinkedIn",
   portraitDescription: "Simon Goldsmith, wearing glasses, a navy suit and a blue tie, smiles at the camera.",
-} as const;
+} as const);
 
 /** The form appears once the site has been connected to an email service. See .env.example. */
-export const contactForm = {
+export const contactForm = typeset({
   name: "Your name",
   email: "Your email address",
   message: "Message",
@@ -340,7 +343,7 @@ export const contactForm = {
     failed: "Your message wasn’t sent, because something went wrong on this site. Try again, or message me on LinkedIn.",
     lost: "Your message may not have been sent. Check your connection and try again. If that doesn’t work, message me on LinkedIn.",
   },
-} as const;
+} as const);
 
 export const footer = {
   disclaimer: "This is my personal website. The views here are my own, not HPE’s.",
