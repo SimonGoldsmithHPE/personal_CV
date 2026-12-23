@@ -258,7 +258,7 @@ export const training = {
 export const contact = {
   title: "Get in touch",
   introduction:
-    "If you’d like to talk about enterprise AI, AI economics or a speaking opportunity, send me a message.",
+    "If you’d like to talk about enterprise AI or AI economics, send me a message.",
   linkedInLabel: "Message me on LinkedIn",
 } as const;
 
