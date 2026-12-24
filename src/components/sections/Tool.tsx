@@ -12,6 +12,8 @@ type ToolProps = {
   users: string;
   seconds: number;
   parts: readonly { from: number; text: string }[];
+  /** Names shown on the picture, for several pages within one part. An empty name clears the picture. */
+  tags?: readonly { from: number; text: string }[];
 };
 
 type Playback = "stopped" | "playing" | "finished";
@@ -28,18 +30,19 @@ const ICONS = {
  *
  * It is an ordinary <details> with an ordinary <video> inside. Without scripts, both still work.
  */
-export function Tool({ id, name, users, seconds, parts }: ToolProps) {
+export function Tool({ id, name, users, seconds, parts, tags }: ToolProps) {
   const unit = useRef<HTMLDetailsElement>(null);
   const video = useRef<HTMLVideoElement>(null);
   const progress = useRef<HTMLOListElement>(null);
   const [ready, setReady] = useState(false);
   const [playback, setPlayback] = useState<Playback>("stopped");
   const [current, setCurrent] = useState(0);
+  const [tag, setTag] = useState<string>();
   /** Shown only if the clip doesn’t start by itself, because it opens on an empty stage. */
   const [poster, setPoster] = useState<string>();
   const still = `/videos/${id}.webp`;
 
-  // While it plays, keep the bars and the highlighted part in time with the picture.
+  // While it plays, keep the bars, the highlighted part and the name in time with the picture.
   useEffect(() => {
     if (!ready) return;
     let frame = 0;
@@ -53,11 +56,12 @@ export function Tool({ id, name, users, seconds, parts }: ToolProps) {
         (part as HTMLElement).style.setProperty("--played", played.toFixed(4));
       });
       setCurrent(index);
+      setTag(tags?.findLast(({ from }) => time >= from - 0.02)?.text);
       if (playback === "playing") frame = requestAnimationFrame(show);
     };
     show();
     return () => cancelAnimationFrame(frame);
-  }, [ready, playback, parts, seconds]);
+  }, [ready, playback, parts, tags, seconds]);
 
   // Stop when the screen has scrolled out of sight. The first report can come while the screen is
   // still folded away, so only one that has been seen can go out of sight.
@@ -137,6 +141,12 @@ export function Tool({ id, name, users, seconds, parts }: ToolProps) {
             <source src={`/videos/${id}-av1.mp4`} type='video/mp4; codecs="av01.0.05M.08"' />
             <source src={`/videos/${id}-h264.mp4`} type='video/mp4; codecs="avc1.640028"' />
           </video>
+          {/* The parts below already say what these pages are about. */}
+          {tag ? (
+            <p className="screen-tag" aria-hidden="true">
+              {tag}
+            </p>
+          ) : null}
           {ready ? (
             <button type="button" className="screen-button" data-playing={playback === "playing" || undefined} onClick={onButton}>
               <svg viewBox="0 0 24 24" aria-hidden="true">

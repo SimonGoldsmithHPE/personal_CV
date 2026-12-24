@@ -491,6 +491,18 @@
   font-weight: 600;
   cursor: pointer;
 }
+/* The name of the page on screen, while the camera goes from page to page */
+.screen-tag {
+  position: absolute;
+  left: 0.6rem;
+  bottom: 0.6rem;
+  padding: 0.25rem 0.6rem;
+  border-radius: 4px;
+  background: var(--color-ink);
+  font-size: 0.94rem;
+  font-weight: 600;
+  line-height: 1.35;
+}
 .screen-button span {
   position: absolute;
   clip-path: inset(50%);
