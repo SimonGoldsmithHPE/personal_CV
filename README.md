@@ -45,15 +45,16 @@ offers LinkedIn instead.
 | Folder | What it holds |
 |---|---|
 | `src/content/` | The words |
-| `src/app/` | The page, its styles, its icon and its typeface |
+| `src/app/` | The page, its styles for screens and paper, its icons and its typeface |
 | `src/components/stack/` | The scroll animation, the captions and the still pictures |
 | `src/components/stack/scene/` | The 3D rack |
 | `src/components/sections/` | Everything below the rack |
 | `src/components/cabling/` | The cables that run down the page and plug into each section |
 | `src/components/tokens/` | The working figure about the cost of tokens |
+| `src/components/print/` | What only appears on paper |
 | `src/contact/` | What happens to a message from the contact form |
 | `public/images/` | The finished images |
-| `execution/` | Python scripts that make the images and the typeface |
+| `execution/` | Python scripts that make the images, the icons and the typeface |
 
 ## Refresh the pictures of the rack
 
@@ -73,6 +74,9 @@ npm run build && npm start                     # in one terminal
 
 The last script also prepares the photos and the portrait on the rack door. It needs the originals in
 `photos/`, which is private and isn't in this repository.
+
+The icons for phones and older browsers all come from `src/app/icon.svg`. If you change that drawing,
+run `.venv/bin/python execution/make_icons.py`.
 
 ## Check a change
 

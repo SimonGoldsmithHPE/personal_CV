@@ -8,6 +8,8 @@ const NARROW_SIZE = 900;
 function Still({ state, alt, first }: { state: "closed" | "opened"; alt: string; first?: boolean }) {
   return (
     <picture className={`still-${state}`}>
+      {/* The whole rack goes on paper, however narrow the page. */}
+      <source type="image/avif" media="print" srcSet={`/images/rack-${state}-wide.avif`} width={WIDE_SIZE} height={WIDE_SIZE} />
       <source
         type="image/avif"
         media={WIDE}

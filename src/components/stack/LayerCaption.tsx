@@ -20,24 +20,26 @@ export function LayerCaption({ layer }: { layer: Layer }) {
           </h2>
         </div>
         <p className="layer-period">{layer.period}</p>
-        <p className="layer-summary">{layer.summary}</p>
-        {layer.highlights.length > 0 ? (
-          <ul className="layer-highlights">
-            {layer.highlights.map((highlight) => (
-              <li key={highlight}>{highlight}</li>
+        <div className="layer-text">
+          <p className="layer-summary">{layer.summary}</p>
+          {layer.highlights.length > 0 ? (
+            <ul className="layer-highlights">
+              {layer.highlights.map((highlight) => (
+                <li key={highlight}>{highlight}</li>
+              ))}
+            </ul>
+          ) : null}
+          <dl className="layer-roles">
+            {layer.roles.map((role) => (
+              <div key={`${role.title}-${role.period}`}>
+                <dt>{role.title}</dt>
+                <dd>
+                  {role.employer}, <span>{role.period}</span>
+                </dd>
+              </div>
             ))}
-          </ul>
-        ) : null}
-        <dl className="layer-roles">
-          {layer.roles.map((role) => (
-            <div key={`${role.title}-${role.period}`}>
-              <dt>{role.title}</dt>
-              <dd>
-                {role.employer}, {role.period}
-              </dd>
-            </div>
-          ))}
-        </dl>
+          </dl>
+        </div>
       </article>
     </section>
   );

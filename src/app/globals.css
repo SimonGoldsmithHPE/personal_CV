@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./sections.css" layer(components);
+@import "./print.css" print;
 
 @theme static {
   --font-sans: var(--font-archivo), "Helvetica Neue", Arial, sans-serif;
@@ -67,6 +68,11 @@
   }
   .skip-link:focus-visible {
     transform: none;
+  }
+
+  /* Only on paper: see print.css. */
+  .addresses {
+    display: none;
   }
 
   /* Header */

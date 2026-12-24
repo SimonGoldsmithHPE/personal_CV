@@ -1,4 +1,6 @@
 import { PageCables } from "@/components/cabling/PageCables";
+import { Addresses } from "@/components/print/Addresses";
+import { KeepPlace } from "@/components/print/KeepPlace";
 import { Contact } from "@/components/sections/Contact";
 import { Economics } from "@/components/sections/Economics";
 import { Presenting } from "@/components/sections/Presenting";
@@ -50,6 +52,7 @@ export default function Page() {
           <a href="#skills">{navigation.skills}</a>
           <a href="#contact">{navigation.contact}</a>
         </nav>
+        <Addresses />
       </header>
 
       <main id="main">
@@ -88,6 +91,7 @@ export default function Page() {
         <p>{footer.disclaimer}</p>
         <a href="#top">{navigation.backToTop}</a>
       </footer>
+      <KeepPlace />
     </>
   );
 }

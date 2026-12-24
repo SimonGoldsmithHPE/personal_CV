@@ -1,5 +1,6 @@
 import { canReceiveMessages } from "@/contact/deliver";
 import { contact, person, type LayerId } from "@/content/site";
+import { Addresses } from "../print/Addresses";
 import { ContactForm } from "./ContactForm";
 import { Photo } from "./Photo";
 import { Section } from "./Section";
@@ -19,6 +20,7 @@ export function Contact({ colour }: { colour: LayerId }) {
       introduction={
         <>
           <p className="lead">{contact.introduction}</p>
+          <Addresses />
           {canReceiveMessages() ? (
             <ContactForm linkedIn={linkedIn("button button-quiet")} />
           ) : (

@@ -1,0 +1,457 @@
+/*
+ * The page on paper, or saved as a PDF: a short document instead of a tour. Headings are on the
+ * left and the text is on the right, with the cables as one line of colour between them.
+ *
+ * Imported by globals.css outside every layer, so that all of it wins over the rules for screens.
+ */
+@page {
+  margin: 15mm 16mm 16mm;
+  @bottom-right {
+    content: counter(page) " / " counter(pages);
+    font: 8pt Helvetica, Arial, sans-serif;
+    color: #48535a;
+  }
+}
+
+html {
+  --side: 45mm;
+  --between: 9mm;
+  --column: calc(var(--side) + var(--between));
+  background: none;
+  font-size: 9.4pt;
+  line-height: 1.42;
+}
+body {
+  /* On paper turned sideways, lines of text would become too long. */
+  max-width: 210mm;
+  margin-inline: auto;
+}
+
+/* Nothing moves on paper. A transition would only delay what appears there. */
+*,
+*::before,
+*::after,
+.blade::details-content {
+  transition: none !important;
+}
+
+/* Everything that needs a screen */
+.skip-link,
+.site-header nav,
+.stage-scene,
+.turn,
+.actions,
+.page-cables,
+.token-figure,
+.unit-action,
+.grille,
+.screen,
+.blade summary,
+.contact-form,
+.sent,
+.site-footer a {
+  display: none !important;
+}
+
+/* The top of the first page */
+.site-header {
+  position: static;
+  display: block;
+  padding: 0;
+  font-size: inherit;
+}
+.site-name {
+  font-size: 1.7rem;
+  line-height: 1.2;
+}
+.addresses {
+  display: grid;
+  justify-items: start;
+}
+.addresses.addresses a {
+  margin: 0;
+  padding: 0;
+}
+.site-header .addresses {
+  color: var(--color-soft);
+}
+.tour {
+  position: relative;
+}
+.stage {
+  position: absolute;
+  /* Level with the name. The picture has empty space around the rack. */
+  inset: -23mm -6mm auto auto;
+  z-index: auto;
+  width: 78mm;
+  height: 78mm;
+  margin: 0;
+  background: none;
+}
+.stage::after {
+  content: none;
+}
+.stage[data-scene] .stage-still {
+  visibility: visible;
+  overflow: visible;
+}
+.stage .still-closed img {
+  opacity: 1 !important;
+}
+.stage .still-opened {
+  display: none;
+}
+.captions {
+  width: auto;
+  margin: 0;
+  padding: 0;
+}
+.caption.caption {
+  display: block;
+  min-height: 0;
+  padding: 0;
+}
+.caption-opening.caption-opening {
+  min-height: 54mm;
+  padding: 8mm 66mm 8mm 0;
+}
+.headline {
+  font-size: 24pt;
+}
+.introduction {
+  margin-top: 4mm;
+  max-width: none;
+  font-size: 1.1rem;
+  text-wrap: balance;
+}
+
+/* Headings on the left, text on the right */
+.layer,
+.section.section {
+  --open: 1 !important;
+  position: relative;
+  display: flow-root;
+  padding: 0 0 5mm var(--column);
+}
+.section-heading {
+  --open: 1 !important;
+}
+.layer {
+  break-inside: avoid;
+}
+.layer-heading,
+.layer-period,
+.section-heading,
+.people .list-title,
+.events .list-title,
+.training .list-title,
+.colleagues .list-title {
+  float: left;
+  clear: left;
+  width: var(--side);
+  margin: 0 0 0 calc(var(--column) * -1);
+  text-wrap: balance;
+}
+.layer-heading,
+.section-heading {
+  position: static;
+}
+.layer-title,
+.section-title {
+  font-size: 1.42rem;
+  line-height: 1.12;
+  letter-spacing: -0.012em;
+}
+.layer-title span,
+.section-title span {
+  display: inline;
+  white-space: normal;
+}
+.layer-period {
+  margin-top: 0.8mm;
+  font-size: 1rem;
+}
+.list-title.list-title {
+  font-size: 1.06rem;
+  line-height: 1.25;
+  letter-spacing: 0;
+}
+
+/* The cable of each part runs down between its heading and its text, and joins the next one. */
+.plug.plug {
+  position: absolute;
+  inset: 0 auto 0 calc(var(--side) + var(--between) / 2 - 0.5mm);
+  width: 1mm;
+  height: auto;
+  transform: none;
+  visibility: visible;
+  print-color-adjust: exact;
+}
+.plug.plug::after {
+  inset: 1.1mm auto auto -0.75mm;
+  width: 2.5mm;
+  height: 3.1mm;
+  border-radius: 0.4mm;
+  transform: none;
+}
+
+.layer-text {
+  display: flex;
+  flex-direction: column;
+}
+.layer-roles {
+  order: -1;
+  gap: 0.6mm;
+  margin: 0 0 1.6mm;
+  font-size: 1rem;
+}
+.layer-roles dt,
+.layer-roles dd {
+  display: inline;
+}
+.layer-roles dt::after {
+  content: ", ";
+}
+.layer-roles dd span {
+  white-space: nowrap;
+}
+.layer-summary,
+.lead {
+  max-width: none;
+  margin-top: 0;
+  font-size: 1rem;
+}
+.lead + .lead {
+  margin-top: 1.8mm;
+}
+.layer-highlights,
+.marked {
+  display: block;
+  max-width: none;
+  margin: 1.6mm 0 0;
+  padding-left: 3.6mm;
+  color: inherit;
+  list-style: square;
+}
+.layer-highlights li,
+.marked li {
+  margin-top: 0.9mm;
+  padding-left: 0;
+  border: 0;
+  break-inside: avoid;
+}
+.layer-highlights li:first-child,
+.marked li:first-child,
+.people .marked {
+  margin-top: 0;
+}
+/* Never leaves one line of a list on a page of its own */
+.marked li:last-child,
+.dated li:last-child {
+  break-before: avoid;
+}
+.layer-highlights li::marker,
+.marked li::marker {
+  color: var(--color-soft);
+}
+.dated {
+  gap: 0.9mm;
+  margin-top: 0;
+}
+.dated li {
+  break-inside: avoid;
+}
+.dated :is(strong, p) {
+  display: inline;
+}
+.dated strong::after {
+  content: ": ";
+}
+
+/* Tokenomics */
+.quote {
+  max-width: none;
+  margin-top: 2.6mm;
+  padding-left: 0;
+  border: 0;
+  break-inside: avoid;
+}
+.quote blockquote {
+  font-size: 1rem;
+}
+.quote figcaption {
+  margin-top: 0.6mm;
+}
+/* The address instead of “Read the article” */
+.quote a {
+  font-size: 0;
+}
+.quote a::after {
+  content: attr(href);
+  font-size: 0.94rem;
+  overflow-wrap: anywhere;
+}
+
+/* Presenting: three photos of the same height, then the lists */
+.section-presenting.section-presenting {
+  display: grid;
+  grid-template-columns: 63fr 59fr;
+  gap: 4mm 3mm;
+}
+.section-presenting :is(.section-text, .people, .events) {
+  grid-area: auto / 1 / auto / -1;
+  display: flow-root;
+  margin: 0;
+}
+.large-photo,
+.photos {
+  grid-area: 2 / auto;
+  margin: 0;
+  break-inside: avoid;
+}
+.photos {
+  column-gap: 3mm;
+}
+.photo-roadshow {
+  position: static;
+}
+.photo figcaption,
+.photos figcaption {
+  margin-top: 1mm;
+  padding: 0;
+  font-size: 0.86rem;
+}
+.photo-frame[data-holes] {
+  mask: none;
+  animation: none;
+}
+
+/* Tools */
+.tools {
+  margin-top: 3mm;
+}
+.panels {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6mm;
+}
+.unit-front {
+  display: block;
+  min-height: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+.unit-front::before {
+  content: none;
+}
+.unit h3 {
+  font-size: 1.06rem;
+}
+.unit-users {
+  margin-top: 0;
+}
+.saving {
+  margin-top: 4mm;
+  break-inside: avoid;
+}
+.time {
+  --drawn: 1 !important;
+  margin-top: 1.6mm;
+  animation: none !important;
+}
+.time strong {
+  font-size: 1rem;
+}
+.time-cable {
+  height: 2.6mm;
+  margin-top: 0.6mm;
+  print-color-adjust: exact;
+}
+.time-cable::before {
+  inset-block: 0.8mm;
+}
+
+/* Skills, training and colleagues */
+.skills {
+  gap: 1.4mm;
+  margin: 0;
+}
+.skills div {
+  display: grid;
+  grid-template-columns: 27mm 1fr;
+}
+.skills dd {
+  font-size: 1rem;
+}
+.training,
+.colleagues {
+  margin: 5mm 0 0;
+}
+.training {
+  break-inside: avoid;
+}
+.chassis {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4mm 6mm;
+  margin: 0;
+  padding: 0;
+  background: none;
+  box-shadow: none;
+}
+/* All of the quotes, whichever one was open */
+.blade {
+  min-height: 0;
+  /* On a wide sheet, the rules for wide screens would cut off the opening quotation mark. */
+  overflow: visible;
+  background: none !important;
+  break-inside: avoid;
+}
+.blade::details-content {
+  content-visibility: visible;
+  opacity: 1;
+}
+.blade figure {
+  display: block;
+  width: auto;
+  min-height: 0;
+  margin: 0;
+  padding: 0;
+}
+.blade blockquote {
+  font-size: 1rem;
+  font-weight: 500;
+  line-height: inherit;
+  letter-spacing: 0;
+}
+.blade figcaption {
+  margin-top: 0.8mm;
+  color: var(--color-soft);
+}
+.blade strong {
+  display: block;
+  color: var(--color-ink);
+  font-size: 1rem;
+}
+
+/* Contact */
+.section-contact.section-contact {
+  display: flex;
+  justify-content: space-between;
+  gap: 6mm;
+  break-inside: avoid;
+}
+.section-contact .addresses {
+  margin-top: 1.8mm;
+}
+.photo-portrait {
+  flex: none;
+  width: 28mm;
+  margin: 0;
+}
+.site-footer {
+  padding: 3mm 0 0;
+  break-inside: avoid;
+  break-before: avoid;
+}

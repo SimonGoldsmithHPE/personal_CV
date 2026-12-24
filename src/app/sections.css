@@ -861,6 +861,24 @@
   max-width: 26rem;
 }
 
+/* An address that doesn’t exist. The cable has been pulled out of its socket. */
+.not-found {
+  display: grid;
+  align-content: center;
+  justify-items: start;
+  min-height: 100svh;
+  padding: 6rem var(--gutter);
+}
+.not-found .plug {
+  --open: 0.62;
+}
+/* Too little room beside the title to show that */
+@media (max-width: 40rem) {
+  .not-found .plug {
+    display: none;
+  }
+}
+
 /* Text on the left, and whatever goes with it on the right */
 @media (min-width: 64rem) {
   .section {

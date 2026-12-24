@@ -20,6 +20,8 @@ export const metadata: Metadata = {
   title: meta.title,
   description: meta.description,
   authors: [{ name: person.name }],
+  // The name under the icon on an iPhone’s home screen. It opens in the browser like any other page.
+  appleWebApp: { capable: false, title: person.shortName },
   alternates: { canonical: "/" },
   // What LinkedIn and others show with a link to the site.
   openGraph: {

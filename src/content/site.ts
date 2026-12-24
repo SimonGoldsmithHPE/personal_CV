@@ -32,6 +32,8 @@ export type Layer = {
 
 export const person = {
   name: "Simon Goldsmith",
+  /** Short enough to fit under an icon on a phone. */
+  shortName: "S. Goldsmith",
   jobTitle: "Principal Solutions Architect, HPE Private Cloud AI",
   linkedIn: "https://www.linkedin.com/in/simon-goldsmith-65709b1a7",
 } as const;
@@ -433,6 +435,13 @@ export const contactForm = typeset({
     lost: "Your message may not have been sent. Check your connection and try again. If that doesn’t work, message me on LinkedIn.",
   },
 } as const);
+
+/** For an address that doesn’t exist, such as one that was mistyped. */
+export const notFound = {
+  title: ["This page", "doesn’t exist"],
+  text: "The link may be old, or the address mistyped. Everything on this site is on one page.",
+  action: "Go to the home page",
+} as const;
 
 export const footer = {
   disclaimer: "This is my personal website. The views here are my own, not HPE’s.",
