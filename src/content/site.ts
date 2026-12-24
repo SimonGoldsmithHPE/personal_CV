@@ -298,11 +298,11 @@ export const built = typeset({
       id: "solution-on-a-page",
       name: "PCAI Solution on a Page",
       users: "Used by around 200 people",
-      seconds: 17.57,
+      seconds: 17.53,
       parts: [
         { from: 0, text: "Build up the whole platform on one screen, layer by layer." },
         { from: 7.2, text: "Open any part when someone asks for more." },
-        { from: 9.98, text: "Lift a server’s lid to see the GPUs inside." },
+        { from: 9.95, text: "Lift a server’s lid to see the GPUs inside." },
       ],
     },
     {
