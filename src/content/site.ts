@@ -37,7 +37,7 @@ export const person = {
 } as const;
 
 export const meta = {
-  url: "https://simon-goldsmith.co.uk",
+  url: "https://www.simon-goldsmith.co.uk",
   title: "Simon Goldsmith, Principal Solutions Architect for Private Cloud AI",
   description:
     "Simon Goldsmith advises organisations on enterprise AI: the strategy, the business case and the infrastructure it needs. Over 25 years in enterprise IT.",
@@ -260,13 +260,11 @@ export const presenting = typeset({
       caption: "HPE and NVIDIA AI Roadshow, London, 2026",
       alt: "Simon Goldsmith points to a large screen while presenting to a seated audience, seen from the back of the room through green plants.",
     },
-    discover: {
-      caption: "HPE Discover Barcelona, 2025",
-      alt: "Simon Goldsmith speaks into a microphone, with one hand raised to make a point.",
-    },
+    /** Two portraits side by side, with one caption. */
     techjam: {
       caption: "HPE TechJam, Vienna, 2026",
-      alt: "Simon Goldsmith stands on a wooden stage with a microphone, beside a large screen.",
+      closeUp: "Simon Goldsmith speaks into a microphone, with one hand raised to make a point.",
+      onStage: "Simon Goldsmith stands on a wooden stage, holding a microphone.",
     },
   },
 } as const);
@@ -274,9 +272,89 @@ export const presenting = typeset({
 /** About making colleagues’ work easier, and not about writing software. */
 export const built = typeset({
   title: ["Ideas that save", "my team time"],
-  introduction:
-    "When something slows my colleagues down, I look for a better way. In 2026 that led to two apps for HPE Private Cloud AI (PCAI). One explains the whole platform on a single screen. The other answers technical questions that used to mean searching through documents and spreadsheets. PCAI teams around the world recognise both, up to senior vice president level.",
-  items: ["PCAI Solution on a Page", "PCAI Platform Lens"],
+  introduction: [
+    "When something slows my colleagues down, I look for a better way. In 2026 that led to two apps for HPE Private Cloud AI (PCAI), recognised by PCAI teams around the world, up to senior vice president level.",
+    "One explains the whole platform on a single screen, in customer sessions and on show floors such as GITEX in the Middle East. The other puts everything a customer’s data centre team needs, from power and cooling to every network connection, into documents made for that customer.",
+  ],
+  /** Drawn to scale from these numbers of minutes. */
+  saving: {
+    title: "Time to prepare one customer’s documents",
+    before: { time: "2 to 3 hours", when: "before", from: 120, to: 180 },
+    now: { time: "Under 3 minutes", when: "with Platform Lens", from: 3, to: 3 },
+  },
+  /** On the front of each tool, and once its screen is open. */
+  watch: "Watch it work",
+  close: "Close",
+  /** The buttons on the screen. */
+  play: "Play",
+  pause: "Pause",
+  again: "Play again",
+  /**
+   * Each has a silent clip in public/videos/. The parts say what it shows, so nobody has to watch it,
+   * and `from` is the second at which each one starts.
+   */
+  items: [
+    {
+      id: "solution-on-a-page",
+      name: "PCAI Solution on a Page",
+      users: "Used by around 200 people",
+      seconds: 17.57,
+      parts: [
+        { from: 0, text: "Build up the whole platform on one screen, layer by layer." },
+        { from: 7.2, text: "Open any part when someone asks for more." },
+        { from: 9.98, text: "Lift a server’s lid to see the GPUs inside." },
+      ],
+    },
+    {
+      id: "platform-lens",
+      name: "PCAI Platform Lens",
+      users: "Used by around 50 specialists",
+      seconds: 18.37,
+      parts: [
+        { from: 0, text: "Choose a size of platform." },
+        { from: 3.12, text: "See the space, power and cooling each part needs." },
+        { from: 7.25, text: "Follow every cable around the rack in 3D." },
+        { from: 13.88, text: "Turn it all into a report for the customer." },
+      ],
+    },
+  ],
+} as const);
+
+/** Word for word from colleagues’ letters. A gap is marked with three dots, and an added word is in square brackets. */
+export const colleagues = typeset({
+  title: "What colleagues say",
+  quotes: [
+    {
+      role: "Senior Director",
+      place: "Worldwide advisory programme, HPE",
+      text: "It is rare … that you encounter someone who has such a powerful combination of technical expertise, storytelling craft and the leadership in front of senior decision makers. And yet Simon has all these qualities in abundance.",
+    },
+    {
+      role: "Account General Manager",
+      place: "Financial services, HPE",
+      text: "This approach gains him so much credibility that he is a real asset to HPE and to any customer that he engages with. … If I had the choice, I would always, and without hesitation, have Simon on my team.",
+    },
+    {
+      role: "Distinguished Technologist",
+      place: "HPE",
+      text: "He … has a way of creating a logical approach to complicated situations that allows stakeholders – both internal and external – to see the whole picture … Simon can stand shoulder to shoulder with our best.",
+    },
+    {
+      role: "Director of Corporate Affairs",
+      place: "HPE, USA",
+      text: "What particularly impressed me was Simon’s dedication to the project and his ability to communicate complex concepts and ideas clearly to all stakeholders. The customer repeatedly expressed how Simon truly understood them, both as individuals and as an organization.",
+    },
+    {
+      role: "Director, Solutions Engineering",
+      place: "HPE, India",
+      text: "The passion, commitment, ideas and perspective he brings to engagements makes a huge difference … From the beginning as a presales lead, he was able [to] grasp customer challenges and translate them into requirements to build a solution.",
+    },
+    {
+      role: "Intern I mentored",
+      place: "HPE Early Careers programme",
+      text: "One of the reasons I have enjoyed my mentorship experience with Simon is because of the way he explains complicated concepts in an easy to learn format.",
+    },
+  ],
 } as const);
 
 export const skills = typeset({

@@ -272,7 +272,8 @@
   width: 100%;
   height: auto;
 }
-.photo figcaption {
+.photo figcaption,
+.photos figcaption {
   margin-top: 0.55rem;
   color: var(--color-soft);
   font-size: 0.94rem;
@@ -302,9 +303,11 @@
 /* Presenting */
 .photos {
   display: grid;
-  grid-template-columns: 6fr 5fr;
-  gap: 1rem;
-  align-items: start;
+  grid-template-columns: 1fr 1fr;
+  column-gap: 1rem;
+}
+.photos figcaption {
+  grid-column: 1 / -1;
 }
 .large-photo {
   margin: 2rem calc(var(--gutter) * -1) 0;
@@ -318,15 +321,32 @@
   margin-top: 2.6rem;
 }
 
-/* Tools: the fronts of two pieces of equipment */
+/* Tools: the fronts of two pieces of equipment, each with a screen that swings out from under it */
+.tools {
+  margin-top: 1.8rem;
+}
 .panels {
   container-type: inline-size;
-  margin-top: 1.8rem;
   display: grid;
+  align-content: start;
   gap: 0.35rem;
-  --edge: 1.6rem;
 }
-.panels li {
+.panels,
+.chassis {
+  --edge: 1.6rem;
+  /* A screw in every corner of the mounting edges, which are a shade darker than the panel. */
+  --screw: radial-gradient(circle, var(--color-ink) 0.19rem, #0000 0.22rem);
+  --screws: var(--screw) 0 0 / var(--edge) 1.9rem no-repeat, var(--screw) 100% 0 / var(--edge) 1.9rem no-repeat,
+    var(--screw) 0 100% / var(--edge) 1.9rem no-repeat, var(--screw) 100% 100% / var(--edge) 1.9rem no-repeat;
+  --vent: radial-gradient(circle, #11191e 0.15rem, #0000 0.18rem);
+  --vents: var(--vent) 0 0 / 0.5rem 0.86rem, var(--vent) 0.25rem 0.43rem / 0.5rem 0.86rem;
+  --swing: cubic-bezier(0.3, 0.7, 0.2, 1);
+}
+.unit {
+  interpolate-size: allow-keywords;
+  scroll-margin-block: 1rem;
+}
+.unit-front {
   position: relative;
   display: flex;
   align-items: center;
@@ -334,25 +354,25 @@
   min-height: 7.2rem;
   padding: 1rem calc(var(--edge) + 0.9rem) 1rem calc(var(--edge) + 2rem);
   border-radius: 3px;
-  /* A screw in every corner of the mounting edges, which are a shade darker than the panel. */
-  --screw: radial-gradient(circle, var(--color-ink) 0.19rem, #0000 0.22rem);
-  --screws: var(--screw) 0 0 / var(--edge) 1.9rem no-repeat, var(--screw) 100% 0 / var(--edge) 1.9rem no-repeat,
-    var(--screw) 0 100% / var(--edge) 1.9rem no-repeat, var(--screw) 100% 100% / var(--edge) 1.9rem no-repeat;
   background:
     var(--screws),
     linear-gradient(90deg, #d3dade var(--edge), #aeb8be 0 calc(var(--edge) + 1px), #0000 0 calc(100% - var(--edge) - 1px), #aeb8be 0 calc(100% - var(--edge)), #d3dade 0),
     linear-gradient(#f7f9fa, #e6ebee);
   box-shadow: 0 0.6rem 1.6rem -0.8rem rgb(27 33 37 / 0.5);
-  font-size: 1.3rem;
-  font-weight: 680;
-  font-stretch: 112%;
-  line-height: 1.15;
-  letter-spacing: -0.015em;
-  text-wrap: balance;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
 }
-
-/* A handle in the colour of the cable, and a perforated grille like the rack door */
-.panels li::before {
+/* Without the browser’s own small triangle */
+.panels summary,
+.chassis summary {
+  list-style: none;
+}
+.panels summary::-webkit-details-marker,
+.chassis summary::-webkit-details-marker {
+  display: none;
+}
+/* A handle in the colour of the cable */
+.unit-front::before {
   content: "";
   position: absolute;
   inset: 1.15rem auto 1.15rem calc(var(--edge) + 0.75rem);
@@ -360,15 +380,288 @@
   border-radius: 1px;
   background: var(--fibre);
 }
-.panels li::after {
-  --vent: radial-gradient(circle, #11191e 0.15rem, #0000 0.18rem);
-  content: "";
-  /* Whatever the longest name leaves free, which on a phone is nothing. */
+.unit h3 {
+  font-size: 1.3rem;
+  font-weight: 680;
+  font-stretch: 112%;
+  line-height: 1.15;
+  letter-spacing: -0.015em;
+  text-wrap: balance;
+}
+.unit-users {
+  display: block;
+  margin-top: 0.2rem;
+  color: var(--color-soft);
+  font-size: 0.94rem;
+}
+.unit-action {
+  display: block;
+  margin-top: 0.4rem;
+  font-weight: 600;
+}
+.unit-front:hover .unit-action {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.2em;
+}
+.unit-action svg {
+  display: inline-block;
+  width: 1.25rem;
+  height: 1.25rem;
+  margin: -0.2rem 0 0 -0.3rem;
+  fill: currentColor;
+}
+.unit-length {
+  display: inline-block;
+  margin-left: 0.35rem;
+  color: var(--color-soft);
+  font-weight: 400;
+}
+.unit:not([open]) .when-open,
+.unit[open] .when-closed {
+  display: none;
+}
+
+/* A perforated grille like the rack door. The tool’s own colours light up behind it. */
+.grille {
+  position: relative;
+  /* Whatever the longest name leaves free. On a phone that is nothing, so the space beside it goes too. */
   flex: none;
   width: clamp(0rem, 100cqi - 24rem, 9.5rem);
   align-self: stretch;
-  margin-block: 0.1rem;
-  background: var(--vent) 0 0 / 0.5rem 0.86rem, var(--vent) 0.25rem 0.43rem / 0.5rem 0.86rem;
+  margin: 0.1rem 0 0.1rem clamp(0rem, 100cqi - 24rem, 0.8rem);
+  background: var(--vents);
+}
+.grille::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  background: 30% 50% / 210% auto;
+  --hole: 40;
+  --round: radial-gradient(circle closest-side, #000 calc(var(--hole) * 1% - 0.6px), #0000 calc(var(--hole) * 1%));
+  mask: var(--round) 0 0 / 0.5rem 0.86rem, var(--round) 0.25rem 0.43rem / 0.5rem 0.86rem;
+  transition:
+    opacity 200ms,
+    --hole 600ms;
+}
+@media (hover: hover) {
+  .unit:not([open]) .unit-front:hover .grille::before {
+    --hole: 100;
+    opacity: 1;
+    background-image: var(--still);
+  }
+}
+
+/* The screen: as wide as the panel on a phone, and tucked between its mounting edges elsewhere */
+.screen {
+  padding: 0.4rem 0.4rem 0.3rem;
+  border-radius: 0 0 6px 6px;
+  background: var(--color-ink);
+  color: var(--color-light);
+}
+.screen :focus-visible {
+  outline-color: var(--color-light);
+  outline-offset: 2px;
+}
+/* Never taller than the window, which matters on a phone turned sideways. The clips are 16 by 10. */
+.screen-picture {
+  position: relative;
+  max-width: calc((100svh - 2rem) * 1.6);
+  margin-inline: auto;
+}
+.screen video {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 2px;
+  background: #fff;
+}
+.screen-button {
+  position: absolute;
+  right: 0.6rem;
+  bottom: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.3rem;
+  min-height: 2.6rem;
+  padding: 0.3rem 0.55rem;
+  border-radius: 4px;
+  background: var(--color-ink);
+  font-weight: 600;
+  cursor: pointer;
+}
+.screen-button span {
+  position: absolute;
+  clip-path: inset(50%);
+  width: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.screen-button:hover {
+  background: #000;
+}
+.screen-button:focus-visible {
+  box-shadow: 0 0 0 7px var(--color-ink);
+}
+.screen-button svg {
+  width: 1.5rem;
+  height: 1.5rem;
+  fill: currentColor;
+}
+/* What it shows, one part after another. Each has a bar that fills as it plays, and starts there when pressed. */
+.parts {
+  display: grid;
+  padding: 0.6rem 0.4rem 0.3rem;
+}
+.parts :is(button, span) {
+  position: relative;
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.4rem 0 0.4rem 1.1rem;
+  color: var(--color-line);
+  line-height: 1.35;
+  text-align: left;
+  text-wrap: pretty;
+}
+.parts button {
+  cursor: pointer;
+}
+.parts [aria-current] button {
+  color: #fff;
+}
+@media (hover: hover) {
+  .parts button:hover {
+    color: #fff;
+  }
+}
+.parts :is(button, span)::before,
+.parts :is(button, span)::after {
+  content: "";
+  position: absolute;
+  inset: 0.35rem auto 0.35rem 0;
+  width: 4px;
+  border-radius: 2px;
+  background: rgb(255 255 255 / 0.24);
+}
+.parts :is(button, span)::after {
+  background: var(--fibre);
+  transform: scaleY(var(--played, 0));
+  transform-origin: 0 0;
+}
+@container (min-width: 33rem) {
+  .screen {
+    margin-inline: var(--edge);
+    padding: 0.5rem 0.5rem 0.3rem;
+  }
+  .screen-button:not([data-playing]) {
+    padding-right: 0.9rem;
+  }
+  .screen-button:not([data-playing]) span {
+    position: static;
+    clip-path: none;
+    width: auto;
+  }
+  .parts {
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 0.9rem;
+  }
+  .parts :is(button, span) {
+    align-items: start;
+    height: 100%;
+    padding: 0.95rem 0 0.5rem;
+    font-size: 0.94rem;
+  }
+  .parts :is(button, span)::before,
+  .parts :is(button, span)::after {
+    inset: 0.35rem 0 auto;
+    width: auto;
+    height: 4px;
+  }
+  .parts :is(button, span)::after {
+    transform: scaleX(var(--played, 0));
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .unit::details-content {
+    block-size: 0;
+    overflow: clip;
+    transition:
+      block-size 500ms var(--swing),
+      content-visibility 500ms allow-discrete;
+  }
+  .unit[open]::details-content {
+    block-size: auto;
+  }
+  .unit[open] .screen {
+    transform-origin: 50% 0;
+    animation: swing-out 500ms var(--swing);
+  }
+}
+@keyframes swing-out {
+  from {
+    transform: perspective(70rem) rotateX(-65deg);
+  }
+}
+
+/* The time it saves: two cables on one scale. The end of the first is lighter, because it varied. */
+@property --drawn {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+.saving {
+  margin-top: 2.4rem;
+}
+.saving .list-title {
+  line-height: 1.35;
+  text-wrap: balance;
+}
+.time {
+  margin-top: 0.9rem;
+}
+.time strong {
+  font-size: 1.12rem;
+  font-weight: 680;
+}
+.time-cable {
+  --plug: 0.85rem;
+  /* As long as the time it stands for. The plug comes after that. */
+  --length: calc(var(--to) * (100% - var(--plug)));
+  position: relative;
+  display: block;
+  height: 1.1rem;
+  margin-top: 0.2rem;
+}
+.time-cable::before {
+  content: "";
+  position: absolute;
+  inset: 0.34rem auto 0.34rem 0;
+  width: var(--length);
+  background: linear-gradient(90deg, var(--fibre) calc(var(--from) / var(--to) * 100%), color-mix(in srgb, var(--fibre) 45%, var(--color-page)) 0);
+  clip-path: inset(0 calc((1 - var(--drawn)) * 100%) 0 0);
+}
+.time-cable::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(var(--drawn) * var(--length));
+  width: var(--plug);
+  border-radius: 2px;
+  background: var(--color-ink);
+}
+.saving[data-cables="waiting"] .time {
+  --drawn: 0;
+}
+.saving[data-cables="drawing"] .time {
+  animation: draw-cable calc(var(--to) * 2400ms) linear 300ms backwards;
+}
+@keyframes draw-cable {
+  from {
+    --drawn: 0;
+  }
 }
 
 /* Skills and training */
@@ -388,6 +681,96 @@
 .training {
   margin-top: 2.8rem;
   --years: 5.6rem;
+}
+
+/* What colleagues say: a chassis of blade servers, with one blade open at a time */
+.colleagues {
+  margin-top: 3.4rem;
+}
+.colleagues .list-title {
+  font-size: clamp(1.5rem, 2.3vw, 2.2rem);
+  letter-spacing: -0.02em;
+}
+.chassis {
+  --gap: 0.3rem;
+  margin-top: 1rem;
+  display: grid;
+  gap: var(--gap);
+  padding: 0.35rem;
+  border-radius: 4px;
+  background-color: #262d32;
+  box-shadow: 0 0.6rem 1.6rem -0.8rem rgb(27 33 37 / 0.5);
+}
+.blade {
+  position: relative;
+  border-radius: 2px;
+  background: linear-gradient(rgb(255 255 255 / 0.5), #fff0) #e3e9ec;
+}
+.blade[open] {
+  background: var(--fibre);
+}
+.blade summary {
+  position: relative;
+  border-radius: 2px;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
+}
+.blade summary:focus-visible {
+  outline-offset: -3px;
+}
+/* What a blade shows when it is closed: a latch in the colour of the cable, whose blade it is, and an arrow */
+.blade-face {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  min-height: 3.4rem;
+  padding: 0.6rem 1.1rem 0.6rem 0.75rem;
+  font-weight: 660;
+  font-stretch: 106%;
+  line-height: 1.25;
+}
+.blade-role {
+  flex: 1;
+}
+.blade-face::before {
+  content: "";
+  align-self: stretch;
+  width: 0.42rem;
+  margin-block: 0.15rem;
+  border-radius: 1px;
+  background: var(--fibre);
+}
+.blade[open] .blade-face::before {
+  background: var(--color-ink);
+}
+.blade-face::after {
+  content: "";
+  width: 0.6rem;
+  height: 0.6rem;
+  margin-top: -0.3rem;
+  border: solid var(--color-ink);
+  border-width: 0 2.5px 2.5px 0;
+  transform: rotate(45deg);
+}
+.blade[open] .blade-face::after {
+  margin-top: 0.3rem;
+  transform: rotate(225deg);
+}
+.blade figure {
+  padding: 0.3rem 1.1rem 1.3rem 1.9rem;
+}
+.blade blockquote {
+  font-size: 1.22rem;
+  font-weight: 580;
+  line-height: 1.4;
+  text-indent: -0.45em;
+  text-wrap: pretty;
+}
+.blade figcaption {
+  margin-top: 1rem;
+}
+.blade strong {
+  display: none;
 }
 
 /* Contact */
@@ -484,7 +867,7 @@
     font-size: 1.16rem;
   }
   .token-figure,
-  .panels,
+  .tools,
   .photo-portrait {
     margin-top: 0;
   }
@@ -508,7 +891,7 @@
   }
   .photos {
     grid-area: 3 / 2;
-    grid-template-columns: 1fr 1fr;
+    align-content: start;
   }
   .photo-roadshow figcaption {
     padding-left: 0;
@@ -520,5 +903,151 @@
   .skills,
   .training {
     margin-top: 1.8rem;
+  }
+
+  /* The blades stand upright, as they do in the rack. The open one takes the space that the others leave. */
+  .colleagues {
+    grid-column: 1 / -1;
+    margin-top: 4.5rem;
+  }
+  .chassis {
+    --height: 25rem;
+    --strip: 2.6rem;
+    --share: 8.4;
+    container-type: inline-size;
+    display: flex;
+    margin-top: 1.2rem;
+    padding: 0.4rem calc(var(--edge) + 0.4rem);
+    background:
+      var(--screws),
+      linear-gradient(90deg, #d3dade var(--edge), #0000 0 calc(100% - var(--edge)), #d3dade 0),
+      #262d32;
+  }
+  .blade {
+    flex: 1 1 0;
+    /* Lets a blade be narrower than the words inside it, which it has to be while it closes. */
+    min-width: 0;
+    min-height: var(--height);
+    overflow: clip;
+  }
+  .blade[open] {
+    flex-grow: var(--share);
+  }
+  .blade summary {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+  .blade[open] summary {
+    right: auto;
+    width: var(--strip);
+  }
+  .blade[open] summary::before {
+    content: "";
+    position: absolute;
+    inset: 1.2rem auto 1.2rem 1.1rem;
+    width: 0.42rem;
+    border-radius: 1px;
+    background: var(--color-ink);
+  }
+  /* The name runs down the blade, with a grille and the latch at its foot. */
+  .blade-face {
+    position: absolute;
+    inset: 0;
+    flex-direction: column;
+    gap: 0;
+    min-height: 0;
+    padding: 1.2rem 0 1rem;
+  }
+  .blade[open] .blade-face {
+    opacity: 0;
+  }
+  .blade-role {
+    writing-mode: vertical-rl;
+    white-space: nowrap;
+  }
+  .blade-face::after,
+  .blade[open] .blade-face::after {
+    width: 2.5rem;
+    height: 2.15rem;
+    margin: 0;
+    border: 0;
+    transform: none;
+    background: var(--vents);
+  }
+  .blade-face::before {
+    order: 1;
+    align-self: center;
+    width: 48%;
+    height: 0.42rem;
+    margin-block: 0.65rem 0;
+  }
+  .blade figure {
+    /* As wide as the blade will be once it is open, so that the words don’t move while it opens. */
+    width: calc((100cqi - 5 * var(--gap)) * var(--share) / (var(--share) + 5) - var(--strip));
+    min-height: var(--height);
+    margin-left: var(--strip);
+    padding: 1.5rem 2.4rem 1.5rem 0.6rem;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  .blade blockquote {
+    font-size: clamp(1.25rem, 2.35cqi, 1.72rem);
+    line-height: 1.33;
+    letter-spacing: -0.008em;
+  }
+  .blade strong {
+    display: block;
+    font-size: 1.12rem;
+    font-weight: 680;
+    font-stretch: 106%;
+  }
+}
+
+@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+  .blade {
+    transition:
+      flex-grow 620ms var(--swing),
+      background-color 400ms;
+  }
+  /* The name returns once the blade is narrow again. */
+  .blade-face {
+    transition: opacity 240ms 340ms;
+  }
+  .blade[open] .blade-face {
+    transition: opacity 100ms;
+  }
+  .blade::details-content {
+    opacity: 0;
+    transition:
+      opacity 180ms,
+      content-visibility 620ms allow-discrete;
+  }
+  .blade[open]::details-content {
+    opacity: 1;
+    transition:
+      opacity 380ms 240ms,
+      content-visibility 620ms allow-discrete;
+  }
+  @media (hover: hover) {
+    .blade:not([open]):hover {
+      flex-grow: 1.35;
+    }
+  }
+}
+
+/* High contrast mode takes the backgrounds away, so draw the edges and keep the bars. */
+@media (forced-colors: active) {
+  .unit-front,
+  .screen,
+  .chassis,
+  .blade {
+    border: 1px solid;
+  }
+  .parts :is(button, span)::before,
+  .parts :is(button, span)::after,
+  .time-cable {
+    forced-color-adjust: none;
   }
 }

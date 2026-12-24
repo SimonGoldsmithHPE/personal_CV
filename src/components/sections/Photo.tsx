@@ -35,8 +35,9 @@ export function Photo({ name, widths, size: [width, height], sizes, alt, caption
     return () => observer.disconnect();
   }, []);
 
+  const Holder = caption ? "figure" : "div";
   return (
-    <figure className={`photo photo-${name}`}>
+    <Holder className={`photo photo-${name}`}>
       <div ref={frame} className="photo-frame" data-holes={holes} onAnimationEnd={() => setHoles(undefined)}>
         <picture>
           <source
@@ -48,6 +49,6 @@ export function Photo({ name, widths, size: [width, height], sizes, alt, caption
         </picture>
       </div>
       {caption ? <figcaption>{caption}</figcaption> : null}
-    </figure>
+    </Holder>
   );
 }

@@ -1,4 +1,5 @@
 import { skills, training, type LayerId } from "@/content/site";
+import { Colleagues } from "./Colleagues";
 import { Section } from "./Section";
 
 export function Skills({ colour }: { colour: LayerId }) {
@@ -26,6 +27,7 @@ export function Skills({ colour }: { colour: LayerId }) {
           ))}
         </ul>
       </div>
+      <Colleagues />
     </Section>
   );
 }

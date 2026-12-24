@@ -1,15 +1,24 @@
 import { built, type LayerId } from "@/content/site";
 import { Section } from "./Section";
+import { TimeSaved } from "./TimeSaved";
+import { Tool } from "./Tool";
 
-/** Each tool is shown as the front of a piece of rack equipment, with its name on the panel. */
 export function Tools({ colour }: { colour: LayerId }) {
+  const introduction = built.introduction.map((paragraph) => (
+    <p key={paragraph} className="lead">
+      {paragraph}
+    </p>
+  ));
   return (
-    <Section id="tools" title={built.title} colour={colour} introduction={<p className="lead">{built.introduction}</p>}>
-      <ul className="panels">
-        {built.items.map((name) => (
-          <li key={name}>{name}</li>
-        ))}
-      </ul>
+    <Section id="tools" title={built.title} colour={colour} introduction={introduction}>
+      <div className="tools">
+        <div className="panels">
+          {built.items.map((item) => (
+            <Tool key={item.id} {...item} />
+          ))}
+        </div>
+        <TimeSaved />
+      </div>
     </Section>
   );
 }

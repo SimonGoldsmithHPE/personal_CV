@@ -36,11 +36,21 @@ OUT = ROOT / "public" / "images"
 DOOR_ASPECT = 2.06 / 4.0
 MAP_WIDTH = 192  # about two samples for every hole across the door
 
-# The slides on these screens aren't for publication, so they are blurred until nothing can be read.
-# Each outline follows the edge of the screen, in pixels of the original photo.
-ROADSHOW_SCREEN = [(680, 231), (1108, 225), (1110, 470), (680, 469)]
-TECHJAM_SCREEN = [(285, 84), (619, 3), (640, 86), (640, 197), (521, 208), (521, 220), (285, 241)]
-DISCOVER_BADGE = [(168, 398), (194, 392), (198, 420), (172, 427)]  # the code on the event pass
+# What must not be readable, in pixels of the original photos. Outlines are blurred, and boxes are
+# painted over.
+ROADSHOW_SCREEN = [(680, 231), (1108, 225), (1110, 470), (680, 469)]  # the slide
+CLOSE_UP_WRISTBANDS = [
+    (901, 3041), (924, 3083), (956, 3083), (1111, 3004), (1140, 2937),
+    (1135, 2909), (1097, 2944), (1065, 2972), (994, 3025), (924, 3045),
+]  # fmt: skip
+CLOSE_UP_PASS_CODE = (1950, 3492, 2063, 3603)
+ON_STAGE_PASS_CODE = (1055, 1337, 1093, 1370)
+ON_STAGE_EXIT_SIGN = (0, 1344, 250, 1590)  # only because its light draws the eye
+
+# The two portraits from TechJam share a shape, so they stand side by side as a pair. The second
+# leaves out the slide on the screen beside the stage.
+CLOSE_UP_CROP = (349, 301, 3935, 5680)
+ON_STAGE_CROP = (0, 212, 1866, 3011)
 
 
 def darken_backdrop(face: Image.Image) -> Image.Image:
@@ -123,18 +133,45 @@ def hide(photo: Image.Image, outline: list[tuple[int, int]], tile: int) -> Image
     return Image.composite(soft, photo, mask.filter(ImageFilter.GaussianBlur(0.8)))
 
 
+def paint_over(photo: Image.Image, box: tuple[int, int, int, int], rows: int) -> None:
+    """Cover a small area by joining up the rows of pixels above and below it. On wood, that also
+    carries on the grain."""
+    left, top, right, bottom = box
+    width, height = right - left, bottom - top
+    above = photo.crop((left, top - rows, right, top)).resize((width, 1), Image.Resampling.BOX)
+    below = photo.crop((left, bottom, right, bottom + rows)).resize((width, 1), Image.Resampling.BOX)
+    down = Image.linear_gradient("L").resize((width, height), Image.Resampling.BILINEAR)
+    cover = Image.composite(below.resize((width, height)), above.resize((width, height)), down)
+
+    # Soft edges, except where the area reaches the edge of the photo.
+    soft = max(2, rows // 2)
+    mask = Image.new("L", (width, height), 0)
+    ImageDraw.Draw(mask).rectangle([left and soft, soft, width - soft, height - soft], fill=255)
+    mask = mask.filter(ImageFilter.GaussianBlur(soft / 2))
+    photo.paste(cover, (left, top), mask)
+
+
+def cool(photo: Image.Image) -> Image.Image:
+    """Take the orange out of warm stage lighting, so that the grey jumper is grey. White stays white."""
+    strengths = [1, 1.32, 1.5]  # red, green, blue
+    return photo.point([round(255 * (1 - (1 - value / 255) ** strength)) for strength in strengths for value in range(256)])
+
+
 def photos() -> list[Path]:
     """Prepare the photos of events, and the portrait beside the contact form."""
     roadshow = open_photo("AIRoadshow.jpeg")
-    techjam = open_photo("IMG_2610.png")
-    discover = open_photo("IMG_2609.png")
     portrait = open_photo("SimonGoldsmith-v2.png")
 
-    discover = ImageOps.autocontrast(hide(discover, DISCOVER_BADGE, 6).convert("L"), cutoff=(0.5, 0.5))
+    close_up = hide(open_photo("discover02.jpeg"), CLOSE_UP_WRISTBANDS, 24)
+    paint_over(close_up, CLOSE_UP_PASS_CODE, 6)
+    on_stage = open_photo("techjam01.jpeg")
+    paint_over(on_stage, ON_STAGE_PASS_CODE, 3)
+    paint_over(on_stage, ON_STAGE_EXIT_SIGN, 20)
+
     finished = {
         "photo-roadshow": (hide(roadshow, ROADSHOW_SCREEN, 32), [1280, 800]),
-        "photo-techjam": (hide(techjam, TECHJAM_SCREEN, 20), [640]),
-        "photo-discover": (discover.convert("RGB"), [457]),
+        "photo-techjam-close-up": (close_up.crop(CLOSE_UP_CROP), [960, 720, 480]),
+        "photo-techjam-on-stage": (cool(on_stage.crop(ON_STAGE_CROP)), [960, 720, 480]),
         "photo-portrait": (portrait.crop((0, 90, 1034, 1383)), [900]),
     }
     written = []
