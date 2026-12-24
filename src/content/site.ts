@@ -129,7 +129,7 @@ export const layers: Layer[] = typeset([
       },
     ],
     highlights: [
-      "Co-lead creator of HPE’s Database Platform as a Service, covering architecture, automation, service definition and go-to-market. It was built for a global investment bank and then extended to other accounts.",
+      "Lead presales architect for the global investment bank that HPE’s Database Platform as a Service was built for. I set the requirements and success criteria with the development team. HPE later sold it to other customers.",
       "My abstract on it was selected for HPE TechCon 2021.",
       "Responsible for the technical modelling and executive presentation of a proposal to refresh a European investment bank’s global storage estate.",
     ],
