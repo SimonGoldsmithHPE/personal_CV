@@ -89,7 +89,7 @@ export const layers: Layer[] = typeset([
       },
     ],
     highlights: [
-      "Led or directly engaged in 7+ customer wins in FY26, across telecoms, transportation and logistics, the UK public sector, AI NeoCloud and AI software for regulated industries.",
+      "Led or directly engaged in 7+ customer wins in FY25 and FY26, across telecoms, transportation and logistics, the UK public sector, AI NeoCloud and AI software for regulated industries.",
       "One of three HPE AI Ambassadors for the region, in a global group of around 50 that advises product teams on what customers need.",
       "Hybrid Cloud Sales Champions award for customer material on the platform’s power, cooling and other physical requirements.",
     ],
