@@ -444,5 +444,5 @@ export const notFound = {
 } as const;
 
 export const footer = {
-  disclaimer: "This is my personal website. The views here are my own, not HPE’s.",
+  disclaimer: "The views on this website are my own personal opinions only.",
 } as const;
