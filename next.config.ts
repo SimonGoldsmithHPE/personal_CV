@@ -1,3 +1,4 @@
+import createMDX from "@next/mdx";
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
@@ -26,4 +27,10 @@ const nextConfig: NextConfig = {
   },
 };
 
-export default nextConfig;
+/**
+ * Blog posts are written in MDX: Markdown that can also hold the site’s own components. Plugins are
+ * named as text, because that is the only form Turbopack can pass on. This one adds tables.
+ */
+const withMDX = createMDX({ options: { remarkPlugins: ["remark-gfm"] } });
+
+export default withMDX(nextConfig);

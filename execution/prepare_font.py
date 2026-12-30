@@ -21,7 +21,9 @@ from fontTools.ttLib import TTFont
 from fontTools.varLib import instancer
 
 ROOT = Path(__file__).resolve().parent.parent
-WORDS = ROOT / "src" / "content" / "site.ts"
+CONTENT = ROOT / "src" / "content"
+# Every file that holds words a visitor reads: the site's own, and each blog post's facts and text.
+WORDS = [CONTENT / "site.ts", *sorted(CONTENT.glob("posts/**/*.ts")), *sorted(CONTENT.glob("posts/**/*.mdx"))]
 DOWNLOADS = ROOT / ".tmp" / "font"
 OUT = ROOT / "src" / "app" / "fonts"
 
@@ -46,7 +48,8 @@ def download() -> None:
 
 def main() -> None:
     download()
-    wanted = KEYBOARD | PUNCTUATION | {letter for letter in WORDS.read_text("utf-8") if letter.isprintable()}
+    written = "".join(file.read_text("utf-8") for file in WORDS)
+    wanted = KEYBOARD | PUNCTUATION | {letter for letter in written if letter.isprintable()}
     font = TTFont(DOWNLOADS / "archivo.ttf")
     if missing := {ord(letter) for letter in wanted} - set(font.getBestCmap()):
         print("Archivo doesn't have:", " ".join(chr(code) for code in sorted(missing)))

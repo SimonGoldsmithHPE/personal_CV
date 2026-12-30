@@ -1,0 +1,1042 @@
+/*
+ * The blog: a list of posts built like the units of a rack, and a page for reading one.
+ *
+ * It uses the colours, the typeface and the cables of the home page, which are set up in
+ * globals.css and sections.css. Only the blog’s own pages load this file.
+ */
+
+/* How much of a post has been read: 0 at its title, 1 at its sources. Lays the cable in the margin. */
+@property --read {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 1;
+}
+/* How close the foot of the page is: 0 until its last stretch, 1 at the very end. Finishes the cable. */
+@property --end {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+@layer components {
+  /* What both pages share */
+  .blog-main {
+    /* The header lies over the top of the page, as it does on the home page. */
+    padding: clamp(5.5rem, 16svh, 8.5rem) var(--gutter) 4.5rem;
+  }
+  .site-header nav a[aria-current="page"] {
+    text-decoration-color: currentColor;
+  }
+  /* The title opens as its cable plugs in, once, when the page arrives. */
+  .blog-heading {
+    animation: plug-in 900ms cubic-bezier(0.3, 0.7, 0.2, 1) both;
+  }
+  @keyframes plug-in {
+    from {
+      --open: 0;
+    }
+  }
+  .blog-foot {
+    margin-top: 2.2rem;
+    color: var(--color-soft);
+    font-size: 0.94rem;
+  }
+  .blog-foot a,
+  .post-back a,
+  .prose a,
+  .sources a,
+  .source-card a {
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
+  }
+  .blog-foot a:hover,
+  .post-back a:hover,
+  .prose a:hover,
+  .sources a:hover,
+  .source-card a:hover {
+    text-decoration-thickness: 2px;
+  }
+
+  /* The list of posts: each one is the front of a unit in a rack */
+  .posts {
+    margin-top: 2.6rem;
+    max-width: 58rem;
+    gap: 0.5rem;
+  }
+  .posts-title {
+    margin: 2.4rem 0 -1.7rem;
+  }
+  .post-front {
+    align-items: stretch;
+    justify-content: flex-start;
+    gap: 0 1.4rem;
+    min-height: 5.4rem;
+    color: inherit;
+    text-decoration: none;
+    transition: translate 260ms var(--swing);
+  }
+  .post-latest .post-front {
+    min-height: 10.5rem;
+    padding-block: 1.5rem;
+  }
+  .post-words {
+    display: grid;
+    align-content: center;
+    gap: 0.35rem;
+    min-width: 0;
+    flex: 1;
+  }
+  .post-name {
+    font-size: 1.3rem;
+    font-weight: 680;
+    font-stretch: 112%;
+    line-height: 1.15;
+    letter-spacing: -0.015em;
+    text-wrap: balance;
+  }
+  .post-latest .post-name {
+    font-size: clamp(1.5rem, 5.4vw, 2.2rem);
+    font-weight: 700;
+    font-stretch: 116%;
+    line-height: 1.06;
+    letter-spacing: -0.022em;
+  }
+  .post-name span {
+    display: block;
+  }
+  .post-gist {
+    max-width: 38rem;
+    color: var(--color-soft);
+    text-wrap: pretty;
+  }
+  /* What is printed on the front: the date, the topic and how long it takes to read */
+  .post-label {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.1rem 1.1rem;
+    font-size: 0.94rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .post-label time {
+    font-weight: 600;
+  }
+  .post-label span {
+    color: var(--color-soft);
+  }
+  .post-action {
+    margin-top: 0.3rem;
+    font-weight: 600;
+  }
+  .post-front:hover .post-action,
+  .post-front:hover .post-name {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+  /* A unit that is being pulled out of the rack */
+  @media (hover: hover) and (prefers-reduced-motion: no-preference) {
+    .post-front:hover {
+      translate: 0.35rem 0;
+    }
+  }
+  /* A topic, with a light in the colour of its cable */
+  .topic {
+    display: inline-flex;
+    align-items: baseline;
+    gap: 0.45rem;
+  }
+  .topic::before {
+    content: "";
+    flex: none;
+    width: 0.62rem;
+    height: 0.62rem;
+    border-radius: 50%;
+    background: var(--fibre);
+    box-shadow: 0 0 0 1px rgb(27 33 37 / 0.35);
+    translate: 0 0.02rem;
+  }
+
+  /* A post */
+  .post {
+    --lane: 1.15rem;
+    /* The sizes of the two titles that the cable runs between. The second is small: the sources are for looking up, not for reading through. */
+    --post-title: clamp(1.9rem, 8.4vw, 3.4rem);
+    --sources-title: 1.25rem;
+  }
+  .post-run {
+    position: relative;
+  }
+  .post-back {
+    margin-bottom: 1.6rem;
+    font-size: 0.94rem;
+  }
+  .post-heading {
+    --title-size: var(--post-title);
+  }
+  .sources-heading {
+    --title-size: var(--sources-title);
+  }
+  .post-title {
+    max-width: 22ch;
+    text-wrap: balance;
+  }
+  .post-title span {
+    white-space: normal;
+  }
+  .post-summary {
+    max-width: 40rem;
+    color: var(--color-soft);
+    font-size: 1.22rem;
+  }
+  .post-draft {
+    display: inline-block;
+    margin-top: 1.2rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 3px;
+    background: var(--color-ink);
+    color: var(--color-fibre-systems);
+    font-size: 0.94rem;
+    font-weight: 600;
+  }
+  .post-columns {
+    margin-top: 2.6rem;
+    display: grid;
+    gap: 2.2rem;
+  }
+  .post-body {
+    min-width: 0;
+  }
+
+  /* The facts about a post: when, how long, what about, and how well sourced */
+  .post-facts {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.4rem 1.2rem;
+    max-width: 26rem;
+    padding: 1rem 1.2rem 1.05rem;
+    border-radius: 3px;
+    background: var(--color-light);
+    box-shadow: 0 0 0 1px var(--color-line);
+    font-size: 0.94rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .post-facts div {
+    display: contents;
+  }
+  .post-facts dt {
+    color: var(--color-soft);
+  }
+  .post-facts dd {
+    font-weight: 600;
+  }
+  .post-facts small {
+    display: block;
+    color: var(--color-soft);
+    font-size: inherit;
+    font-weight: 400;
+  }
+  /* Only where it can stay beside the text. On a phone it would be a screen of links before the first word. */
+  .post-contents {
+    display: none;
+    margin-top: 1.6rem;
+    font-size: 0.94rem;
+  }
+  .post-contents h2 {
+    font-weight: 680;
+    font-stretch: 108%;
+  }
+  .post-contents ol {
+    margin-top: 0.6rem;
+    display: grid;
+    gap: 0.1rem;
+    border-left: 3px solid var(--color-line);
+  }
+  .post-contents a {
+    display: block;
+    margin-left: -3px;
+    padding: 0.3rem 0 0.3rem 0.9rem;
+    border-left: 3px solid transparent;
+    color: var(--color-soft);
+    text-decoration: none;
+    text-wrap: balance;
+    transition:
+      border-color 200ms,
+      color 200ms;
+  }
+  .post-contents a:hover,
+  .post-contents a[aria-current] {
+    border-left-color: var(--fibre);
+    color: var(--color-ink);
+  }
+  .post-contents .contents-end {
+    font-weight: 600;
+  }
+
+  .in-brief {
+    max-width: 38rem;
+    padding: 1.2rem 1.4rem 1.35rem 1.25rem;
+    border-radius: 3px;
+    background: var(--color-light);
+    box-shadow: 0 0 0 1px var(--color-line);
+  }
+  .in-brief h2 {
+    font-size: 1.12rem;
+    font-weight: 680;
+    font-stretch: 108%;
+  }
+  .in-brief .marked {
+    margin-top: 0.8rem;
+    gap: 0.65rem;
+  }
+
+  /* The text of a post, written in MDX. Measured for reading: about 70 characters to a line. */
+  .prose {
+    max-width: 38rem;
+    font-size: 1.08rem;
+    line-height: 1.62;
+  }
+  .in-brief + * .prose,
+  .in-brief + .prose {
+    margin-top: 2.4rem;
+  }
+  .prose > * + * {
+    margin-top: 1.15em;
+  }
+  .prose p,
+  .prose li {
+    text-wrap: pretty;
+  }
+  .prose h2 {
+    margin-top: 2.4em;
+    font-size: 1.62rem;
+    font-weight: 700;
+    font-stretch: 114%;
+    line-height: 1.12;
+    letter-spacing: -0.02em;
+    text-wrap: balance;
+    scroll-margin-top: 1.5rem;
+  }
+  .prose h3 {
+    margin-top: 1.9em;
+    font-size: 1.22rem;
+    font-weight: 680;
+    font-stretch: 108%;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+    scroll-margin-top: 1.5rem;
+  }
+  .prose h2 + *,
+  .prose h3 + * {
+    margin-top: 0.7em;
+  }
+  .prose strong {
+    font-weight: 640;
+  }
+  .prose ul,
+  .prose ol {
+    display: grid;
+    gap: 0.55em;
+    padding-left: 1.35em;
+  }
+  .prose ul {
+    list-style: square;
+  }
+  .prose ol {
+    list-style: decimal;
+    font-variant-numeric: tabular-nums;
+  }
+  .prose li::marker {
+    color: var(--color-soft);
+    font-weight: 600;
+  }
+  .prose blockquote {
+    padding-left: 1.1rem;
+    border-left: 3px solid var(--fibre);
+    font-size: 1.14rem;
+    font-weight: 560;
+  }
+  .prose hr {
+    margin-block: 2.4em;
+    border: 0;
+    border-top: 1px solid var(--color-line);
+  }
+  /* A table can be wider than a phone. It scrolls sideways by itself, and the page stays put. */
+  .prose .table {
+    overflow-x: auto;
+    margin-inline: -0.2rem;
+    padding-inline: 0.2rem;
+  }
+  .prose table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.96rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.4;
+  }
+  .prose th,
+  .prose td {
+    padding: 0.55rem 1.2rem 0.55rem 0;
+    border-bottom: 1px solid var(--color-line);
+    text-align: left;
+    vertical-align: top;
+  }
+  .prose th {
+    border-bottom: 2px solid var(--color-ink);
+    font-weight: 640;
+  }
+  .prose figure {
+    margin-top: 2em;
+  }
+  .prose figcaption {
+    margin-top: 0.7rem;
+    color: var(--color-soft);
+    font-size: 0.94rem;
+  }
+  /* Something beside the argument: where a figure comes from, or what it leaves out */
+  .aside {
+    padding: 0.9rem 1.2rem 1rem;
+    border-radius: 3px;
+    background: var(--color-light);
+    box-shadow: 0 0 0 1px var(--color-line);
+    font-size: 1rem;
+  }
+  .aside > * + * {
+    margin-top: 0.7em;
+  }
+
+  /* A number in the text that stands for a source. It opens a card about that source. */
+  .cite {
+    position: relative;
+    display: inline-block;
+    min-width: 1.5em;
+    margin-inline: 0.14em 0.04em;
+    padding: 0 0.34em;
+    border-radius: 3px;
+    background: var(--color-light);
+    box-shadow:
+      inset 0 -2px var(--fibre),
+      0 0 0 1px var(--color-line);
+    color: var(--color-ink);
+    font-size: 0.72em;
+    font-weight: 640;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.5;
+    text-align: center;
+    text-decoration: none !important;
+    vertical-align: 0.2em;
+    transition:
+      background-color 140ms,
+      color 140ms;
+  }
+  /* Easier to tap, without moving the words around it */
+  .cite::after {
+    content: "";
+    position: absolute;
+    inset: -0.45rem -0.2rem;
+  }
+  .cite:hover,
+  .cite[aria-expanded="true"] {
+    background: var(--color-ink);
+    box-shadow: inset 0 -2px var(--fibre);
+    color: var(--color-light);
+  }
+  .cite + .cite {
+    margin-left: 0.08em;
+  }
+
+  /* The card. It sits above everything else, beside the number that opened it. */
+  .source-card {
+    position: fixed;
+    inset: auto;
+    z-index: 40;
+    width: min(24rem, 100vw - 1.5rem);
+    margin: 0;
+    padding: 1rem 1.15rem 0.95rem 1.75rem;
+    border: 0;
+    border-radius: 3px;
+    background: var(--color-light);
+    box-shadow:
+      0 0 0 1px var(--color-line),
+      0 1.1rem 2.4rem -1rem rgb(27 33 37 / 0.6);
+    color: var(--color-ink);
+    font-size: 0.92rem;
+    line-height: 1.42;
+    overflow: visible;
+    transition:
+      opacity 140ms,
+      translate 140ms;
+  }
+  @starting-style {
+    .source-card {
+      opacity: 0;
+      translate: 0 0.3rem;
+    }
+  }
+  /* The same handle as on the front of a unit, in the colour of the post’s cable */
+  .source-card::before {
+    content: "";
+    position: absolute;
+    inset: 1rem auto 1rem 0.75rem;
+    width: 0.42rem;
+    border-radius: 1px;
+    background: var(--fibre);
+  }
+  .source-card:focus {
+    outline: none;
+  }
+  .card-kind {
+    font-size: 0.86rem;
+    font-weight: 640;
+    font-stretch: 108%;
+  }
+  .card-title {
+    margin-top: 0.3rem;
+    font-size: 1.06rem;
+    font-weight: 680;
+    font-stretch: 106%;
+    line-height: 1.22;
+    letter-spacing: -0.008em;
+    text-wrap: balance;
+  }
+  .card-by {
+    margin-top: 0.25rem;
+    color: var(--color-soft);
+  }
+  .card-facts {
+    margin-top: 0.7rem;
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: 0.2rem 0.9rem;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-facts div {
+    display: contents;
+  }
+  .card-facts dt {
+    color: var(--color-soft);
+  }
+  .card-note {
+    margin-top: 0.7rem;
+    padding-top: 0.65rem;
+    border-top: 1px solid var(--color-line);
+    text-wrap: pretty;
+  }
+  .card-links {
+    margin-top: 0.8rem;
+    font-weight: 600;
+  }
+  .card-site {
+    color: var(--color-soft);
+    font-weight: 400;
+  }
+
+  /* The list of sources at the foot of a post: a number and a link. The cards in the text say the rest. */
+  .sources-heading {
+    margin-top: 3.5rem;
+    scroll-margin-top: 1.5rem;
+  }
+  .sources-title {
+    font-size: var(--title-size);
+    font-weight: 680;
+    font-stretch: 108%;
+    line-height: 1.05;
+    letter-spacing: -0.01em;
+  }
+  /* The plug is as tall as it is beside a large title, so it sits a little higher to stay level with this small one. */
+  .sources-heading .plug {
+    top: calc(var(--title-size) * 0.34);
+  }
+  .sources {
+    margin-top: 0.9rem;
+    max-width: 38rem;
+    display: grid;
+    gap: 0.4rem;
+    padding-left: 1.7em;
+    list-style: decimal;
+    font-size: 0.94rem;
+    font-variant-numeric: tabular-nums;
+    line-height: 1.45;
+  }
+  .source {
+    scroll-margin-top: 1.5rem;
+  }
+  .source::marker {
+    color: var(--color-soft);
+    font-weight: 600;
+  }
+  /* Who published it. It moves to the next line whole, never half of a name. */
+  .source-by {
+    display: inline-block;
+    color: var(--color-soft);
+  }
+  /* A number in the text led here, on a browser without scripts: show which line it meant. */
+  .source:target a {
+    text-decoration-color: var(--fibre);
+    text-decoration-thickness: 3px;
+  }
+
+  .corrections {
+    margin-top: 3.5rem;
+    max-width: 38rem;
+  }
+  .corrections .dated {
+    --years: 7.2rem;
+  }
+
+  /* On to another post */
+  .post-next {
+    margin-top: 4.5rem;
+    padding-top: 1.6rem;
+    border-top: 1px solid var(--color-line);
+    display: grid;
+    gap: 1.4rem 3rem;
+  }
+  .post-next a {
+    display: block;
+    text-decoration: none;
+  }
+  .post-next small {
+    display: block;
+    color: var(--color-soft);
+    font-size: 0.94rem;
+  }
+  .post-next strong {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: 1.22rem;
+    font-weight: 680;
+    font-stretch: 110%;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+  .post-next a:hover strong {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.18em;
+  }
+
+  /* Wide screens: the facts sit beside the text and stay in view, and the cable runs down the margin. */
+  @media (min-width: 64rem) {
+    .blog-main {
+      padding-bottom: 7rem;
+    }
+    .post {
+      --post-title: clamp(2.6rem, 4.5vw, 4.6rem);
+    }
+    .post-columns {
+      margin-top: 3.6rem;
+      grid-template-columns: minmax(0, 38rem) minmax(14rem, 19rem);
+      justify-content: space-between;
+      column-gap: 4rem;
+      max-width: 68rem;
+    }
+    .post-rail {
+      grid-column: 2;
+      grid-row: 1;
+    }
+    .post-contents {
+      display: block;
+    }
+    .post-rail-inner {
+      position: sticky;
+      top: 2rem;
+      max-height: calc(100svh - 4rem);
+      overflow-y: auto;
+      /* Room for the outline that shows where the keyboard is */
+      margin: -0.5rem;
+      padding: 0.5rem;
+    }
+    .post-body {
+      grid-column: 1;
+      grid-row: 1;
+    }
+    .sources-heading {
+      margin-top: 4.5rem;
+    }
+    /* The cable is half a rem thick here, so its plug sits a touch higher still. */
+    .sources-heading .plug {
+      top: calc(var(--title-size) * 0.31);
+    }
+    .post-next {
+      grid-template-columns: 1fr 1fr;
+      max-width: 68rem;
+    }
+
+    /*
+     * One cable for the whole post. It leaves the title, runs down the margin as the post is read
+     * and plugs into the sources. The two short stretches into the headings are their own plugs.
+     */
+    .post .plug {
+      width: calc(var(--gutter) - var(--lane));
+    }
+    .post-cable {
+      position: absolute;
+      left: calc(var(--lane) - var(--gutter) - 0.5rem);
+      width: 0.5rem;
+      /*
+       * From the plug of the title to the plug of the sources. A plug is half a rem thick. The one
+       * beside the title sits 0.42 of the title’s size below its top, and the one beside the small
+       * sources title 0.31 of that title’s size. A title is 1.05 times its size in height.
+       */
+      top: calc(var(--post-title) * 0.42);
+      bottom: calc(var(--sources-title) * 0.74 - 0.5rem);
+    }
+    /*
+     * How much of the cable is laid. Reading lays it. A post with few sources ends before its
+     * sources reach the place where the cable would arrive, so the foot of the page lays the rest.
+     */
+    .post-cable,
+    .sources-heading {
+      --laid: calc(var(--read) + (1 - var(--read)) * var(--end));
+    }
+    .post-cable::before {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 0.25rem 0 0 0.25rem;
+      background: var(--fibre);
+      clip-path: inset(0 0 calc((1 - var(--laid)) * 100%) 0);
+    }
+    /* The plug at the end of the cable, on its way to the sources. It is out of sight at both ends, where a heading has its own. */
+    .post-cable::after {
+      content: "";
+      position: absolute;
+      left: -0.3rem;
+      top: calc(var(--laid) * 100% - 0.85rem);
+      width: 1.1rem;
+      height: 0.85rem;
+      border-radius: 2px;
+      background: var(--color-ink);
+      opacity: min(1, var(--laid) * 30, (1 - var(--laid)) * 30);
+    }
+  }
+
+  /* Where the browser can tie an animation to scrolling, the cable is laid as the post is read. */
+  @supports (animation-timeline: view()) {
+    @media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+      .post-run {
+        view-timeline: --post block;
+      }
+      /* The cable and the heading it ends at keep the same count, each for itself, so that nothing else on the page has to be worked out again while it scrolls. */
+      .post-cable,
+      .sources-heading {
+        animation:
+          lay linear both,
+          finish linear both;
+        animation-timeline: --post, scroll(root block);
+        /*
+         * Reading: from the title reaching the top of the window to the sources being a third of
+         * the way up it. The foot of the page: its last 14rem of scrolling.
+         */
+        animation-range:
+          entry 100% exit 35%,
+          calc(100% - 14rem) 100%;
+      }
+      /* The plug of the sources goes in as the last of the cable arrives. Until then none of it shows at the edge of the window. */
+      .sources-heading {
+        --open: clamp(0, (var(--laid) - 0.96) * 25, 1);
+      }
+      .sources-heading .plug {
+        opacity: min(1, var(--open) * 20);
+      }
+    }
+  }
+  @keyframes lay {
+    from {
+      --read: 0;
+    }
+    to {
+      --read: 1;
+    }
+  }
+  @keyframes finish {
+    from {
+      --end: 0;
+    }
+    to {
+      --end: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .blog-heading {
+      animation: none;
+    }
+    .source-card,
+    .post-front {
+      transition: none;
+    }
+  }
+}
+
+/* How full the one rack in a figure is: 0 at the least power on its scale, 1 at the most. */
+@property --level {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Figures: what a post shows instead of telling. Each is drawn here in code, from numbers with a source. */
+@layer components {
+  .prose .figure {
+    margin-block: 2.6em;
+  }
+  .prose .figure-title {
+    margin: 0 0 1.1rem;
+    color: var(--color-ink);
+    font-size: 1.22rem;
+    font-weight: 680;
+    font-stretch: 108%;
+    line-height: 1.2;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .figure .figure-note {
+    margin-top: 1.1rem;
+  }
+  /* One rack, and the ordinary racks that draw the same power */
+  .rp-stage {
+    display: grid;
+    grid-template-columns: clamp(4.4rem, 20%, 7.2rem) auto minmax(0, 1fr);
+    align-items: stretch;
+    column-gap: clamp(0.4rem, 2vw, 0.9rem);
+  }
+  /* The one rack: a cabinet with a slotted door. The slots light up from the bottom as its power rises. */
+  .rp-one {
+    --level: var(--share);
+    display: grid;
+    grid-template-rows: auto minmax(5.6rem, 1fr);
+    gap: 0.4rem;
+    padding: 0.45rem 0.4rem 0.4rem;
+    border-radius: 3px;
+    background: linear-gradient(#f7f9fa, #e6ebee);
+    box-shadow:
+      0 0 0 1px #aeb8be,
+      0 0.6rem 1.6rem -0.8rem rgb(27 33 37 / 0.5);
+    transition: --level 260ms cubic-bezier(0.3, 0.7, 0.2, 1);
+  }
+  .rp-plate {
+    color: var(--color-soft);
+    font-size: 0.86rem;
+    line-height: 1.1;
+    text-align: center;
+  }
+  .rp-plate strong {
+    display: block;
+    color: var(--color-ink);
+    font-size: clamp(1.35rem, 6vw, 2rem);
+    font-weight: 700;
+    font-stretch: 112%;
+    letter-spacing: -0.03em;
+  }
+  .rp-door {
+    border-radius: 2px;
+    background:
+      repeating-linear-gradient(to top, #0000 0 0.2rem, #dfe5e8 0.2rem 0.48rem),
+      linear-gradient(to top, var(--fibre) calc(4% + var(--level) * 96%), #11191e 0);
+  }
+  .rp-equals {
+    align-self: center;
+    color: var(--color-soft);
+    font-size: 1.7rem;
+    font-weight: 640;
+  }
+  /* The ordinary racks. A lit one is solid with a dark cap, and an unlit one is only an outline. */
+  .rp-many {
+    display: grid;
+    /* Nine across on a phone, so that each is wide enough to press. Thirteen where there is room. */
+    grid-template-columns: repeat(9, minmax(0, 1fr));
+    gap: 0.4rem clamp(3px, 0.9vw, 0.3rem);
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  .rp-rack {
+    min-height: 3.4rem;
+    border-radius: 2px;
+    box-shadow: inset 0 0 0 1.5px var(--color-line);
+    cursor: pointer;
+    transition:
+      background-color 200ms,
+      box-shadow 200ms;
+  }
+  .rp-on {
+    background: var(--fibre);
+    box-shadow: inset 0 0.34rem var(--color-ink);
+  }
+  .rp-part {
+    background: linear-gradient(to top, var(--fibre) calc(var(--part) * 100%), #0000 0);
+  }
+  /* Up to the rack under the mouse: what pressing it would choose */
+  .rp-rack[data-pointed] {
+    outline: 2px solid var(--color-ink);
+    outline-offset: 1px;
+  }
+  .rp-result {
+    margin-top: 1.2rem !important;
+    font-size: 1.22rem;
+    font-weight: 680;
+    font-stretch: 106%;
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+  .rp-slider {
+    margin-top: 1rem !important;
+  }
+  .rp-marks {
+    margin-top: 1.1rem !important;
+    font-size: 0.94rem;
+  }
+  .rp-marks > p {
+    color: var(--color-soft);
+  }
+  .rp-marks ul {
+    margin-top: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 10.5rem), 1fr));
+    gap: 0.8rem 0.7rem;
+    padding: 0 !important;
+    list-style: none !important;
+  }
+  .rp-marks button {
+    display: block;
+    width: 100%;
+    padding: 0.5rem 0.75rem 0.55rem;
+    border-radius: 3px;
+    background: var(--color-light);
+    box-shadow: 0 0 0 1px var(--color-line);
+    text-align: left;
+    cursor: pointer;
+    transition:
+      background-color 160ms,
+      color 160ms;
+  }
+  .rp-marks button strong {
+    display: block;
+    font-weight: 680;
+    font-stretch: 108%;
+  }
+  .rp-marks button:hover,
+  .rp-marks button[aria-pressed="true"] {
+    background: var(--color-ink);
+    box-shadow: inset 0 -3px var(--fibre);
+    color: var(--color-light);
+  }
+  .rp-marks small {
+    display: block;
+    margin-top: 0.4rem;
+    color: var(--color-soft);
+    font-size: inherit;
+    line-height: 1.4;
+    text-wrap: pretty;
+  }
+
+  @media (min-width: 40rem) {
+    .rp-many {
+      grid-template-columns: repeat(13, minmax(0, 1fr));
+    }
+    .rp-rack {
+      min-height: 3.9rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .rp-one,
+    .rp-rack,
+    .rp-marks button {
+      transition: none;
+    }
+  }
+  /* High contrast mode takes away backgrounds, which is how a lit rack differs from an unlit one. */
+  @media (forced-colors: active) {
+    .rp-rack {
+      border: 1px solid GrayText;
+    }
+    .rp-on {
+      background: CanvasText;
+      forced-color-adjust: none;
+    }
+  }
+}
+
+/* On paper: the text and its sources, without the things that only work on a screen. */
+@media print {
+  .blog-main {
+    padding: 0;
+  }
+  /*
+   * On paper the home page puts its headings in a column on the left, with a line of colour beside
+   * them. A post is one column of text, so its headings stay above what they head, without cables.
+   */
+  .blog-main .section-heading {
+    float: none;
+    clear: none;
+    width: auto;
+    margin: 4mm 0 0;
+  }
+  .blog-main .sources-heading {
+    margin-top: 8mm;
+  }
+  .blog-main .plug.plug {
+    display: none;
+  }
+  .blog-main .post-title {
+    max-width: none;
+    font-size: 2rem;
+  }
+  .post-back,
+  .post-contents,
+  .post-cable,
+  .post-next,
+  .source-card,
+  .rp-slider,
+  .blog-foot {
+    display: none !important;
+  }
+  /* The three points can’t be pressed on paper, but each still names the power that its line is about. */
+  .rp-marks button,
+  .rp-marks button[aria-pressed="true"] {
+    padding: 0;
+    background: none;
+    box-shadow: none;
+    color: var(--color-ink);
+  }
+  .post-columns {
+    display: block;
+  }
+  .post-facts,
+  .in-brief,
+  .aside {
+    box-shadow: none;
+    border: 0.5pt solid #b9c1c6;
+    break-inside: avoid;
+  }
+  /* A link can’t be followed on paper, so its address is printed after it. */
+  .source {
+    break-inside: avoid;
+  }
+  .source a::after {
+    content: " (" attr(href) ")";
+    overflow-wrap: anywhere;
+  }
+  .prose {
+    max-width: none;
+    font-size: 10pt;
+  }
+  .prose h2,
+  .prose h3 {
+    break-after: avoid;
+  }
+  .cite {
+    box-shadow: none;
+    background: none;
+    padding: 0;
+  }
+  .cite::before {
+    content: "[";
+  }
+  .cite::after {
+    content: "]";
+    position: static;
+  }
+}

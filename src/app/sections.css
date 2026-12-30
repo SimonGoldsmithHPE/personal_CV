@@ -861,6 +861,66 @@
   max-width: 26rem;
 }
 
+/* The newest blog post, on one line between two sections: a slim blank panel, like the ones that fill a spare unit in a rack. */
+.latest-post {
+  position: relative;
+  /* Above the padding of the sections either side, which would otherwise lie over it and take its presses. */
+  z-index: 1;
+  /* The sections either side each leave room for a title. Between them, this needs less. */
+  margin-block: -1.75rem;
+  padding-inline: var(--gutter);
+}
+.latest-front {
+  /* One screw on each side, halfway up */
+  --screws: var(--screw) 0 50% / var(--edge) 1.9rem no-repeat, var(--screw) 100% 50% / var(--edge) 1.9rem no-repeat;
+  flex-wrap: wrap;
+  justify-content: flex-start;
+  gap: 0.15rem 1.2rem;
+  min-height: 3.6rem;
+  padding-block: 0.75rem;
+}
+.latest-front::before {
+  inset-block: 0.8rem;
+}
+.latest-label,
+.latest-all {
+  color: var(--color-soft);
+  font-size: 0.94rem;
+}
+.latest-name {
+  /* Takes the room that is left, so that the link to every post sits at the far end. */
+  flex: 1 1 14rem;
+  font-size: 1.12rem;
+  font-weight: 680;
+  font-stretch: 110%;
+  line-height: 1.2;
+  letter-spacing: -0.012em;
+  text-decoration: none;
+  text-wrap: balance;
+}
+/* The whole panel opens the post. */
+.latest-name::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.latest-front:hover .latest-name {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.18em;
+}
+/* Except this link, which lies on top of the panel and leads to all of the posts. */
+.latest-all {
+  position: relative;
+  z-index: 1;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+}
+.latest-all:hover {
+  color: var(--color-ink);
+  text-decoration-thickness: 2px;
+}
+
 /* An address that doesn’t exist. The cable has been pulled out of its socket. */
 .not-found {
   display: grid;
@@ -889,6 +949,9 @@
   }
   .section-tokenomics {
     padding-top: 34svh;
+  }
+  .latest-post {
+    margin-block: -3rem;
   }
   .section-heading {
     --title-size: clamp(2.3rem, 3.9vw, 4.2rem);

@@ -6,6 +6,7 @@
  */
 
 import { typeset } from "@/lib/typeset";
+import type { SourceKind, Topic, TopicId } from "./posts/types";
 
 /** The five stages of the career, which are also the five layers of the 3D rack. */
 export type LayerId = "ai" | "advisory" | "data" | "storage" | "systems";
@@ -52,6 +53,8 @@ export const navigation = {
   skip: "Skip to main content",
   career: "Career",
   skills: "Skills",
+  /** Only in the menu once a post has been published. */
+  blog: "Blog",
   contact: "Contact",
   backToTop: "Back to the top",
 } as const;
@@ -439,10 +442,92 @@ export const contactForm = typeset({
 /** For an address that doesn’t exist, such as one that was mistyped. */
 export const notFound = {
   title: ["This page", "doesn’t exist"],
-  text: "The link may be old, or the address mistyped. Everything on this site is on one page.",
+  text: "The link may be old, or the address mistyped.",
   action: "Go to the home page",
 } as const;
 
 export const footer = {
   disclaimer: "The views on this website are my own personal opinions only.",
 } as const;
+
+/**
+ * The words around the posts: the list of them, and what frames each one. The posts themselves are
+ * in src/content/posts, one folder each.
+ */
+export const blog = typeset({
+  title: ["Blog"],
+  introduction: "My own view on private, sovereign and hybrid AI.",
+  /** For search engines and for links shared elsewhere. */
+  description:
+    "Simon Goldsmith’s blog on private, sovereign and hybrid AI: what it costs, and what it takes to run your own in the UK and Europe.",
+  latest: "Latest post",
+  /** On the home page, where the word “blog” has to be said. */
+  latestOnHomePage: "Latest blog post",
+  earlier: "Earlier posts",
+  read: "Read the post",
+  allPosts: "All posts",
+  /** Under a post, when there is another to go on to. */
+  next: "Next post",
+  previous: "Previous post",
+
+  /** The facts beside a post. */
+  published: "Published",
+  updated: "Updated",
+  readingTime: (minutes: number) => `${minutes} minute read`,
+  length: "Length",
+  topic: "Topic",
+  contents: "On this page",
+  inBrief: "In brief",
+  draft: "Draft. Not published.",
+
+  /** Sources, and the card that opens from a number in the text. */
+  sources: "Sources",
+  sourceCount: (count: number) => (count === 1 ? "1 source" : `${count} sources`),
+  lastChecked: (date: string) => `last checked ${date}`,
+  sourceNumber: (number: number, title: string) => `Source ${number}: ${title}`,
+  card: {
+    published: "Published",
+    checked: "Checked",
+    where: "Where",
+    interest: "Sells",
+    open: "Open the source",
+  },
+  kinds: {
+    survey: "Survey",
+    standard: "Standard or regulation",
+    official: "Government or regulator",
+    research: "Independent research",
+    analyst: "Analyst report",
+    adviser: "Adviser or consultancy",
+    press: "Press",
+    vendor: "Vendor",
+    practitioner: "Practitioner",
+  } satisfies Record<SourceKind, string>,
+
+  corrections: "Changes since this was published",
+  feedTitle: "Simon Goldsmith’s blog",
+  feed: "Follow by RSS",
+
+  topics: {
+    infrastructure: {
+      name: "Infrastructure",
+      covers: "Power, cooling and the buildings that AI runs in",
+      colour: "storage",
+    },
+    economics: {
+      name: "Economics",
+      covers: "What AI costs to run, and when owning it pays",
+      colour: "ai",
+    },
+    sovereignty: {
+      name: "Sovereignty",
+      covers: "Who controls the data, the models and the off switch",
+      colour: "data",
+    },
+    strategy: {
+      name: "Strategy",
+      covers: "Where AI fits in an organisation, and how to get it into use",
+      colour: "advisory",
+    },
+  } satisfies Record<TopicId, Topic>,
+} as const);

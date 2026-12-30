@@ -1,14 +1,17 @@
+import Link from "next/link";
 import { PageCables } from "@/components/cabling/PageCables";
 import { Addresses } from "@/components/print/Addresses";
 import { KeepPlace } from "@/components/print/KeepPlace";
 import { Contact } from "@/components/sections/Contact";
 import { Economics } from "@/components/sections/Economics";
+import { LatestPost } from "@/components/sections/LatestPost";
 import { Presenting } from "@/components/sections/Presenting";
 import { Skills } from "@/components/sections/Skills";
 import { Tools } from "@/components/sections/Tools";
 import { LayerCaption } from "@/components/stack/LayerCaption";
 import { RackStill } from "@/components/stack/RackStill";
 import { StackTour } from "@/components/stack/StackTour";
+import { blogIsOpen } from "@/content/posts";
 import { footer, layers, meta, navigation, opening, person } from "@/content/site";
 
 /** One cable for each section below the rack, in the same order and colours as its layers. */
@@ -50,6 +53,8 @@ export default function Page() {
         <nav aria-label="Main">
           <a href={`#${layers[0].id}`}>{navigation.career}</a>
           <a href="#skills">{navigation.skills}</a>
+          {/* The blog is a page of its own. It joins the menu once there is something to read. */}
+          {blogIsOpen && <Link href="/blog">{navigation.blog}</Link>}
           <a href="#contact">{navigation.contact}</a>
         </nav>
         <Addresses />
@@ -83,6 +88,8 @@ export default function Page() {
           <Presenting colour={cables[1]} />
           <Tools colour={cables[2]} />
           <Skills colour={cables[3]} />
+          {/* No cable of its own: the one for the contact section passes it in the margin. */}
+          <LatestPost />
           <Contact colour={cables[4]} />
         </PageCables>
       </main>

@@ -1,0 +1,54 @@
+import { RackPower } from "@/components/blog/figures/RackPower";
+import { rackPower } from "./rack-power";
+
+This page is a sample. It shows how a post is laid out and how its sources work, and it is never published. The figures in it are real, and each was read in the original.
+
+## A figure and where it comes from
+
+Three in four data centres have no rack that draws 30 kW or more.<Cite id="uptime-2026" /> The most common rack still draws 4 to 5 kW, as it has for more than a decade, while some sites now run racks above 100 kW.<Cite id="uptime-2026" /> One rack of that kind draws what twenty ordinary ones do.
+
+<Figure
+  title="How many ordinary racks is one AI rack?"
+  note="An ordinary rack here draws 5 kW, the top of the most common band in the survey. Drag the plug, press a small rack, or choose one of the three points."
+  sources={["uptime-2026"]}
+>
+  <RackPower {...rackPower} />
+</Figure>
+
+Rest the mouse on a number, tap it, or reach it with the Tab key and press Enter. A card opens beside it. It says what kind of source this is, who published it and when, the day it was last checked, and where in it the figure sits.
+
+## Who is speaking
+
+A number alone does not say how far to trust what it points to. That is why every source carries a label.
+
+Take the argument over whether an older data centre can be refitted for AI. One article answers “Usually not economically.”<Cite id="moduledge-2026" /> Its card shows that the company behind it sells prefabricated data centres. A property adviser makes a milder version of the same point: a refit “may not be as straightforward, or as financially viable” as a new building.<Cite id="jll-2026" /> Neither is wrong for having something to sell. The reader is simply told.
+
+<Aside>
+
+**What the labels mean.** A survey reports what an organisation found by asking. A standard or regulation is a rule. A vendor sells in the market it writes about. A practitioner does the work and writes under their own name.
+
+</Aside>
+
+### Two sources for one sentence
+
+Where a sentence rests on more than one source, the numbers sit side by side. Power shelves with liquid cooling and no fans are now being developed,<Cite id="miller-2026" /> which matters when three in four sites have no dense rack at all.<Cite id="uptime-2026" /><Cite id="miller-2026" />
+
+## A table
+
+| | 2025 | 2026 |
+|---|---|---|
+| Sites with any rack at 30 kW or more | 19% | 24% |
+| Average of each site’s most common rack | 9 kW | Just over 11 kW |
+| The same, without a few very dense sites | 7.5 kW | 7.8 kW |
+
+All three rows are from the same survey.<Cite id="uptime-2026" />
+
+## What else a post can hold
+
+- A list, for points of equal weight.
+- **Bold** for the word a sentence turns on, and *italic* for the title of a report.
+- A link to [the home page](/), which opens in the same tab.
+
+> A quotation is set apart like this, with the colour of the post’s topic beside it.
+
+The sources are listed below by number, each with a link.
